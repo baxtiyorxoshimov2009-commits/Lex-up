@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lex Up Academy — Muhim muddatlar</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f5f1e9;--card:#fff;--ink:#241a1d;--mut:#74686b;--acc:#7a0f1d;--chip:#7a0f1d;--chipt:#fff;--line:#e8dfd0;--gold:#c99a3b;--hero1:#5e0a16;--hero2:#9a1a2b;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#150a0d;--card:#22141a;--ink:#f6ece0;--mut:#b9a99c;--acc:#e8c06f;--chip:#e8c06f;--chipt:#2a0309;--line:#3a2329;--gold:#e8c06f;--hero1:#3a050d;--hero2:#6d1220;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#150a0d;--card:#22141a;--ink:#f6ece0;--mut:#b9a99c;--acc:#e8c06f;--chip:#e8c06f;--chipt:#2a0309;--line:#3a2329;--gold:#e8c06f;--hero1:#3a050d;--hero2:#6d1220;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:'Manrope',system-ui,sans-serif;display:flex;justify-content:center;min-height:100%}
+.poster{width:100%;max-width:780px;padding:0 0 28px}
+.hero{background:linear-gradient(135deg,var(--hero1),var(--hero2));color:#fff;padding:22px 18px 18px;border-radius:0 0 26px 26px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand svg{width:46px;height:46px;flex:none;color:#f1cf86}
+.brand b{font-size:24px;font-weight:800;letter-spacing:2px;display:block;line-height:1}
+.brand span{font-size:12px;letter-spacing:5px;color:#f1cf86;font-weight:600}
+.sub{margin-top:12px;font-size:14px;opacity:.85}
+.search{margin-top:14px;position:relative}
+.search input{width:100%;border:0;border-radius:14px;padding:13px 14px 13px 42px;font:500 15px 'Manrope',sans-serif;background:rgba(255,255,255,.16);color:#fff;outline:none}
+.search input::placeholder{color:rgba(255,255,255,.7)}
+.search input:focus{background:rgba(255,255,255,.26);box-shadow:0 0 0 2px #f1cf86}
+.search svg{position:absolute;left:13px;top:50%;transform:translateY(-50%);width:18px;height:18px;stroke:#fff;fill:none;stroke-width:2}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:12px 14px;position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;font:600 13px 'Manrope',sans-serif;padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;white-space:nowrap}
+.tabs button[aria-selected=true]{background:var(--acc);border-color:var(--acc);color:var(--chipt)}
+.tabs button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+section{padding:6px 14px 0}
+.title{padding:6px 2px 0}
+.title h1{font-size:clamp(17px,4.4vw,23px);line-height:1.3;font-weight:800;color:var(--acc)}
+.ribbon{display:inline-block;margin:10px 0 12px;font-size:11px;font-weight:800;letter-spacing:2px;color:var(--chipt);background:var(--chip);padding:5px 11px;border-radius:999px}
+.rows{display:flex;flex-direction:column;gap:10px}
+.row{display:grid;grid-template-columns:104px 1fr;column-gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.t{grid-row:1/3;background:var(--chip);color:var(--chipt);font-weight:800;font-size:clamp(17px,4.4vw,22px);display:flex;align-items:center;justify-content:center;text-align:center;border-radius:12px;padding:8px 6px;line-height:1.1}
+.t.s{font-size:12.5px;letter-spacing:.3px}
+.d{font-size:14px;line-height:1.45;font-weight:500;align-self:center}
+.m{grid-column:2;justify-self:start;margin-top:6px;font-size:11.5px;font-weight:700;color:var(--acc);border:1px solid var(--line);padding:3px 9px;border-radius:999px}
+.note{margin:14px 0 4px;font-size:13px;color:var(--mut);line-height:1.5;border-left:3px solid var(--gold);padding-left:10px}
+h2{font-size:12px;font-weight:800;letter-spacing:2px;color:var(--mut);margin:20px 0 10px}
+.pct{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.pct div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;font-size:12.5px;line-height:1.4}
+.pct strong{display:block;font-size:clamp(20px,5vw,26px);font-weight:800;color:var(--acc);margin-bottom:4px}
+.pct small{display:block;color:var(--mut);font-weight:700;margin-top:6px}
+.none{margin:28px 14px;text-align:center;color:var(--mut)}
+.foot{margin:26px 14px 0;text-align:center;padding-top:16px;border-top:1px solid var(--line);color:var(--mut);font-size:13px;line-height:1.7}
+.foot b{display:block;color:var(--ink);font-size:15px;letter-spacing:2px}
+.foot a{display:inline-block;margin-top:6px;color:var(--chipt);background:var(--acc);padding:8px 16px;border-radius:999px;font-weight:700;text-decoration:none}
+.hero{position:relative;overflow:hidden;box-shadow:0 14px 30px -14px rgba(94,10,22,.7)}
+.hero::before{content:"";position:absolute;right:-60px;top:-70px;width:230px;height:230px;border-radius:50%;background:radial-gradient(circle,rgba(241,207,134,.5),transparent 65%)}
+.hero::after{content:"";position:absolute;left:-50px;bottom:-90px;width:210px;height:210px;border-radius:50%;border:32px solid rgba(255,255,255,.06)}
+.hero>*{position:relative;z-index:1}
+.brand svg{width:54px;height:54px;padding:8px;border-radius:16px;background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
+.tabs button{transition:background .15s,transform .15s}
+.tabs button:active{transform:scale(.96)}
+.tabs button[aria-selected=true]{box-shadow:0 6px 14px -6px var(--acc)}
+.title{position:relative;overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:15px 16px 15px 20px}
+.title::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:linear-gradient(var(--gold),var(--acc))}
+.ribbon{background:linear-gradient(90deg,var(--gold),#ecd08a);color:#2a0309;box-shadow:0 4px 10px -5px var(--gold)}
+.row{transition:transform .15s,box-shadow .15s}
+.row:hover{transform:translateY(-2px);box-shadow:0 10px 22px -12px rgba(0,0,0,.4)}
+.t{background:linear-gradient(150deg,var(--hero2),var(--hero1));color:#fff;box-shadow:inset 0 -3px 0 rgba(0,0,0,.2)}
+.m{background:color-mix(in srgb,var(--gold) 18%,transparent);border-color:transparent}
+.pct div{border-top:3px solid var(--gold)}
+.foot{border-top:0;margin-top:30px;padding:18px 14px;background:var(--card);border-radius:20px;border:1px solid var(--line)}
+.foot .cr{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 14px;margin:10px 0 6px;font-weight:700;color:var(--ink)}
+.scales{position:absolute;right:16px;top:14px;width:84px;height:74px;fill:none;stroke:#f1cf86;stroke-width:2.4;stroke-linecap:round;opacity:.95}
+.scales .beam{transform-origin:42px 10px;animation:sway 4.5s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(7deg)}50%{transform:rotate(-7deg)}}
+.hero::after{animation:drift 10s ease-in-out infinite alternate}
+@keyframes drift{to{transform:translate(18px,-14px) scale(1.08)}}
+.ico{display:inline-grid;place-items:center;width:36px;height:36px;margin-right:10px;border-radius:11px;background:color-mix(in srgb,var(--gold) 24%,transparent);font-size:19px;vertical-align:middle;animation:pop .6s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes pop{from{transform:scale(.3) rotate(-25deg);opacity:0}}
+.brand svg{animation:glow 3s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:inset 0 0 0 1px rgba(255,255,255,.2),0 0 22px rgba(241,207,134,.55)}}
+@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+section:not([hidden]) .row,section:not([hidden]) .pct div{animation:up .35s ease both}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+[hidden]{display:none!important}
+@media(max-width:420px){.row{grid-template-columns:88px 1fr}}
+
+#gate{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:24px;background:var(--bg);color:var(--ink);text-align:center}
+#gate[hidden]{display:none}
+#gate .box{max-width:360px;width:100%;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px 20px;box-shadow:0 14px 30px -18px rgba(0,0,0,.5)}
+#gate .gi{font-size:42px;line-height:1}
+#gate h2{font-size:18px;letter-spacing:0;color:var(--acc);margin:12px 0 8px}
+#gate p{font-size:14px;line-height:1.5;color:var(--mut);margin-bottom:16px}
+#gate button{display:block;width:100%;font:700 14px 'Manrope',sans-serif;padding:12px;border-radius:999px;border:0;cursor:pointer;background:var(--acc);color:var(--chipt);margin-top:10px}
+#gate button.alt{background:transparent;color:var(--acc);border:1px solid var(--line)}
+</style>
+</head>
+<body>
+<div id="gate"><div class="box"><div class="gi" id="gi">⏳</div><h2 id="gt">Tekshirilmoqda…</h2><p id="gp"></p><button id="gb1" hidden></button><button id="gb2" class="alt" hidden></button></div></div>
+<main class="poster" hidden>
+  <header class="hero">
+  <div class="brand"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M32 8v44M18 52h28M14 16h36M14 16l-8 18h16zM50 16l-8 18h16z"/><circle cx="32" cy="10" r="3" fill="currentColor"/></svg>
+    <div><b>LEX UP</b><span>ACADEMY</span></div>
+  </div>
+  <p class="sub">Qonunlardagi muhim muddatlar va raqamlar, bir joyda</p>
+  <svg class="scales" viewBox="0 0 84 74" aria-hidden="true"><path d="M42 10v52M24 66h36"/><circle cx="42" cy="8" r="3" fill="#f1cf86"/><g class="beam"><path d="M8 16h68"/><path d="M8 16L1 40M8 16l13 24M1 40q10 11 20 0"/><path d="M76 16l-13 24M76 16l7 24M63 40q10 11 20 0"/></g></svg>
+  <label class="search"><svg viewBox="0 0 24 24" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" type="search" placeholder="Qidirish: masalan, 10 kun, 18 yosh" autocomplete="off"></label>
+</header>
+  <div class="tabs" role="tablist">
+    <button role="tab" aria-selected="true" data-t="a">Iste’molchi huquqlari</button>
+    <button role="tab" aria-selected="false" data-t="b">Mualliflik huquqi</button>
+    <button role="tab" aria-selected="false" data-t="c">Konstitutsiyaviy sud</button>
+    <button role="tab" aria-selected="false" data-t="d">Sudlar to‘g‘risida</button>
+    <button role="tab" aria-selected="false" data-t="e">Sudyalar oliy kengashi</button>
+    <button role="tab" aria-selected="false" data-t="f">Qonunchilik palatasi</button>
+    <button role="tab" aria-selected="false" data-t="g">Senat</button>
+    <button role="tab" aria-selected="false" data-t="h">Konstitutsiya</button>
+    <button role="tab" aria-selected="false" data-t="i">Davlat ramzlari</button>
+    <button role="tab" aria-selected="false" data-t="j">Bolalarni axborotdan himoya</button>
+    <button role="tab" aria-selected="false" data-t="k">Xalqaro shartnomalar</button>
+    <button role="tab" aria-selected="false" data-t="l">Tabiatni muhofaza qilish</button>
+    <button role="tab" aria-selected="false" data-t="m">Ombudsman</button>
+    <button role="tab" aria-selected="false" data-t="n">Vazirlar Mahkamasi</button>
+    <button role="tab" aria-selected="false" data-t="o">Advokatura</button>
+    <button role="tab" aria-selected="false" data-t="p">Prokuratura</button>
+    <button role="tab" aria-selected="false" data-t="q">Notariat</button>
+    <button role="tab" aria-selected="false" data-t="r">Davlat xavfsizlik xizmati</button>
+    <button role="tab" aria-selected="false" data-t="s">Aholi bandligi</button>
+    <button role="tab" aria-selected="false" data-t="t">Adliya vazirligi nizomi</button>
+    <button role="tab" aria-selected="false" data-t="u">Inson huquqlari Milliy markazi</button>
+    <button role="tab" aria-selected="false" data-t="v">Siyosiy partiyalar</button>
+    <button role="tab" aria-selected="false" data-t="w">Chet el fuqarolari</button>
+    <button role="tab" aria-selected="false" data-t="x">Mudofaa</button>
+    <button role="tab" aria-selected="false" data-t="y">Normativ hujjatlar</button>
+    <button role="tab" aria-selected="false" data-t="z">Fuqarolik</button>
+    <button role="tab" aria-selected="false" data-t="za">Referendum</button>
+    <button role="tab" aria-selected="false" data-t="zb">Murojaatlar</button>
+  </div>
+
+  <section id="a">
+    <div class="title"><h1>ISTE’MOLCHILARNING HUQUQLARINI HIMOYA QILISH TO‘G‘RISIDAGI QONUN</h1></div>
+    <div class="ribbon">MUHIM MUDDATLAR</div>
+    <div class="rows"></div>
+  </section>
+
+  <section id="b" hidden>
+    <div class="title"><h1>MUALLIFLIK HUQUQI VA TURDOSH HUQUQLAR TO‘G‘RISIDAGI QONUN</h1></div>
+    <div class="ribbon">MUHIM MUDDATLAR</div>
+    <div class="rows"></div>
+    <p class="note">Muddatlar yuridik fakt yuz bergan yildan keyingi yilning 1-yanvaridan hisoblanadi (35, 54-modda)</p>
+    <h2>FOIZLAR VA MIQDORLAR</h2>
+    <div class="pct">
+      <div><strong>5%</strong>Tasviriy san’at asari kamida 20% qimmat qayta sotilsa, muallifga narxning 5 foizi<small>23-modda</small></div>
+      <div><strong>40/30/30</strong>Shaxsiy takrorlash haqi: mualliflar / ijrochilar / tayyorlovchilar<small>33-modda</small></div>
+      <div><strong>BHM ×20–×1000</strong>Zarar o‘rniga kompensatsiya: bazaviy hisoblash miqdorining 20 dan 1000 baravarigacha<small>65-modda</small></div>
+    </div>
+  </section>
+
+  <section id="c" hidden>
+    <div class="title"><h1>KONSTITUTSIYAVIY SUD TO‘G‘RISIDAGI KONSTITUTSIYAVIY QONUN (2026)</h1></div>
+    <div class="ribbon">MUHIM MUDDATLAR</div>
+    <div class="rows"></div>
+    <p class="note">29-modda, 58-moddaning 2-qismi va 59-modda 2028-yil 1-yanvardan amalga kiritiladi (120-modda)</p>
+    <h2>SONLAR</h2>
+    <div class="pct"></div>
+  </section>
+  <section id="d" hidden>
+    <div class="title"><h1>SUDLAR TO‘G‘RISIDAGI QONUN</h1></div>
+    <div class="ribbon">MUHIM MUDDATLAR</div>
+    <div class="rows"></div>
+    <h2>FOIZ VA MIQDORLAR</h2>
+    <div class="pct"></div>
+  </section>
+  <section id="e" hidden>
+    <div class="title"><h1>SUDYALAR OLIY KENGASHI TO‘G‘RISIDAGI QONUN</h1></div>
+    <div class="ribbon">MUHIM MUDDATLAR</div>
+    <div class="rows"></div>
+    <h2>SONLAR</h2>
+    <div class="pct"></div>
+  </section>
+
+  <section id="f" hidden>
+    <div class="title"><h1>QONUNCHILIK PALATASI TO‘G‘RISIDAGI KONSTITUTSIYAVIY QONUN</h1></div>
+    <div class="ribbon">MUHIM MUDDATLAR</div>
+    <div class="rows"></div>
+    <h2>SONLAR</h2>
+    <div class="pct"></div>
+  </section>
+
+  <section id="g" hidden>
+    <div class="title"><h1>SENAT TO‘G‘RISIDAGI KONSTITUTSIYAVIY QONUN</h1></div>
+    <div class="ribbon">MUHIM MUDDATLAR</div>
+    <div class="rows"></div>
+    <h2>SONLAR</h2>
+    <div class="pct"></div>
+  </section>
+
+  <section id="h" hidden>
+    <div class="title"><h1>O‘ZBEKISTON RESPUBLIKASI KONSTITUTSIYASI</h1></div>
+    <div class="ribbon">MUHIM MUDDATLAR</div>
+    <div class="rows"></div>
+    <h2>SONLAR</h2>
+    <div class="pct"></div>
+  </section>
+
+  <section id="i" hidden>
+    <div class="title"><h1>DAVLAT RAMZLARI: BAYROQ VA MADHIYA</h1></div>
+    <div class="ribbon">MUHIM MUDDATLAR</div>
+    <div class="rows"></div>
+    <p class="note">Davlat gerbi to‘g‘risidagi qonunda muddat va son bo‘yicha talablar yo‘q</p>
+    <h2>BAYROQ O‘LCHAMLARI</h2>
+    <div class="pct"></div>
+  </section>
+  <section id="j" hidden>
+    <div class="title"><h1>BOLALARNI SOG‘LIG‘IGA ZARAR YETKAZUVCHI AXBOROTDAN HIMOYA QILISH TO‘G‘RISIDAGI QONUN</h1></div>
+    <div class="ribbon">MUHIM MUDDATLAR</div>
+    <div class="rows"></div>
+    <h2>YOSH TOIFALARI</h2>
+    <div class="pct"></div>
+  </section>
+
+  <section id="k" hidden>
+    <div class="title"><h1>O‘ZBEKISTON RESPUBLIKASINING XALQARO SHARTNOMALARI TO‘G‘RISIDAGI QONUN</h1></div>
+    <div class="ribbon">MUHIM MUDDATLAR</div>
+    <div class="rows"></div>
+    <h2>SONLAR</h2>
+    <div class="pct"></div>
+  </section>
+
+  <section id="l" hidden>
+    <div class="title"><h1>TABIATNI MUHOFAZA QILISH TO‘G‘RISIDAGI QONUN</h1></div>
+    <div class="ribbon">MUHIM MUDDATLAR</div>
+    <div class="rows"></div>
+    <h2>JARIMA VA MIQDORLAR</h2>
+    <div class="pct"></div>
+  </section>
+
+  <section id="m" hidden>
+    <div class="title"><h1>INSON HUQUQLARI BO‘YICHA VAKIL (OMBUDSMAN) TO‘G‘RISIDAGI QONUN</h1></div>
+    <div class="ribbon">MUHIM MUDDATLAR</div>
+    <div class="rows"></div>
+    <h2>SONLAR</h2>
+    <div class="pct"></div>
+  </section>
+
+  <section id="n" hidden>
+    <div class="title"><h1>VAZIRLAR MAHKAMASI TO‘G‘RISIDAGI KONSTITUTSIYAVIY QONUN</h1></div>
+    <div class="ribbon">MUHIM MUDDATLAR</div>
+    <div class="rows"></div>
+    <h2>SONLAR</h2>
+    <div class="pct"></div>
+  </section>
+
+  <section id="o" hidden>
+    <div class="title"><h1>ADVOKATURA TO‘G‘RISIDAGI QONUN</h1></div>
+    <div class="ribbon">MUHIM MUDDATLAR</div>
+    <div class="rows"></div>
+    <p class="note">Matn lex.uz dagi 2025-yil 8-maydan amaldagi tahrir bo‘yicha (349-I-son, 1996-yil 27-dekabr)</p>
+    <h2>SONLAR</h2>
+    <div class="pct"></div>
+  </section>
+
+  <section id="p" hidden>
+    <div class="title"><h1>PROKURATURA TO‘G‘RISIDAGI QONUN</h1></div>
+    <div class="ribbon">MUHIM MUDDATLAR</div>
+    <div class="rows"></div>
+    <p class="note">2001-yil 29-avgustdagi 257-II-son (yangi tahrir); 2025-yil 15-avgustdagi OʻRQ-1081 gacha bo‘lgan o‘zgartirishlar bilan</p>
+    <h2>SONLAR</h2>
+    <div class="pct"></div>
+  </section>
+
+  <section id="q" hidden>
+    <div class="title"><h1>NOTARIAT TO‘G‘RISIDAGI QONUN</h1></div>
+    <div class="ribbon">MUHIM MUDDATLAR</div>
+    <div class="rows"></div>
+    <p class="note">343-I-son (1996-yil 26-dekabr); lex.uz dagi 2026-yil 12-sentabrdan amaldagi tahrir bo‘yicha</p>
+    <h2>SONLAR</h2>
+    <div class="pct"></div>
+  </section>
+
+  <section id="r" hidden>
+    <div class="title"><h1>DAVLAT XAVFSIZLIK XIZMATI TO‘G‘RISIDAGI QONUN</h1></div>
+    <div class="ribbon">MUHIM MUDDATLAR</div>
+    <div class="rows"></div>
+    <p class="note">O‘RQ-471-son (2018-yil 5-aprel); lex.uz dagi 2024-yil 19-fevraldan amaldagi tahrir bo‘yicha. Qonunda yosh chegarasi va boshqa muddat talablari belgilanmagan</p>
+    <h2>SONLAR</h2>
+    <div class="pct"></div>
+  </section>
+
+  <section id="s" hidden>
+    <div class="title"><h1>AHOLI BANDLIGI TO‘G‘RISIDAGI QONUN</h1></div>
+    <div class="ribbon">MUHIM MUDDATLAR</div>
+    <div class="rows"></div>
+    <p class="note">O‘RQ-642-son (2020-yil 20-oktabr); lex.uz dagi 2026-yil 3-noyabrdan amaldagi tahrir bo‘yicha. BHM — bazaviy hisoblash miqdori, MHQ — mehnatga haq to‘lashning eng kam miqdori</p>
+    <h2>FOIZ VA MIQDORLAR</h2>
+    <div class="pct"></div>
+  </section>
+
+  <section id="t" hidden>
+    <div class="title"><h1>ADLIYA VAZIRLIGI TO‘G‘RISIDAGI NIZOM</h1></div>
+    <div class="ribbon">MUHIM MUDDATLAR</div>
+    <div class="rows"></div>
+    <p class="note">PQ-3666-son qaror (2018-yil 13-aprel) 1-ilovasi; lex.uz dagi amaldagi tahrir bo‘yicha. Nizomda yosh chegarasi yo‘q</p>
+    <h2>SONLAR VA FOIZLAR</h2>
+    <div class="pct"></div>
+  </section>
+
+  <section id="u" hidden>
+    <div class="title"><h1>INSON HUQUQLARI BO‘YICHA MILLIY MARKAZ NIZOMI</h1></div>
+    <div class="ribbon">MUHIM MUDDATLAR</div>
+    <div class="rows"></div>
+    <p class="note">PQ-4056-son qaror (2018-yil 10-dekabr) va uning ilovalari; lex.uz dagi 2025-yil 1-martgacha o‘zgartirishlar bilan. Yosh chegarasi belgilanmagan</p>
+    <h2>SONLAR VA FOIZLAR</h2>
+    <div class="pct"></div>
+  </section>
+
+  <section id="v" hidden>
+    <div class="title"><h1>SIYOSIY PARTIYALAR TO‘G‘RISIDAGI QONUN</h1></div>
+    <div class="ribbon">MUHIM MUDDATLAR</div>
+    <div class="rows"></div>
+    <p class="note">337-I-son (1996-yil 26-dekabr); lex.uz dagi amaldagi tahrir bo‘yicha. Qonunda yosh chegarasi belgilanmagan</p>
+    <h2>SONLAR</h2>
+    <div class="pct"></div>
+  </section>
+
+  <section id="w" hidden>
+    <div class="title"><h1>CHET EL FUQAROLARI VA FUQAROLIGI BO‘LMAGAN SHAXSLARNING HUQUQIY HOLATI TO‘G‘RISIDAGI QONUN</h1></div>
+    <div class="ribbon">MUHIM MUDDATLAR</div>
+    <div class="rows"></div>
+    <p class="note">O‘RQ-692-son (2021-yil 4-iyun); lex.uz dagi 2024-yil 15-noyabrgacha o‘zgartirishlar bilan. Qonun e’lon qilingan kundan kuchga kirgan</p>
+    <h2>SONLAR VA YOSHLAR</h2>
+    <div class="pct"></div>
+  </section>
+
+  <section id="x" hidden>
+    <div class="title"><h1>MUDOFAA TO‘G‘RISIDAGI QONUN</h1></div>
+    <div class="ribbon">MUHIM MUDDATLAR</div>
+    <div class="rows"></div>
+    <p class="note">641-XII-son (1992-yil 3-iyul), yangi tahriri — 2001-yil 11-may. Qonunda kun, oy yoki yil bilan belgilangan muddat yo‘q; quyida holatlarning boshlanish va tugash vaqti berilgan</p>
+    <h2>SONLAR</h2>
+    <div class="pct"></div>
+  </section>
+
+  <section id="y" hidden>
+    <div class="title"><h1>NORMATIV-HUQUQIY HUJJATLAR TO‘G‘RISIDAGI QONUN</h1></div>
+    <div class="ribbon">MUHIM MUDDATLAR</div>
+    <div class="rows"></div>
+    <p class="note">O‘RQ-682-son (2021-yil 20-aprel); Qonunchilik palatasi 2020-yil 24-noyabrda qabul qilgan, Senat 2020-yil 18-dekabrda ma’qullagan. Matn lex.uz dagi 2026-yil 13-noyabrdagi O‘RQ-1190 gacha bo‘lgan o‘zgartirishlar bilan</p>
+    <h2>SONLAR</h2>
+    <div class="pct"></div>
+  </section>
+
+  <section id="z" hidden>
+    <div class="title"><h1>O‘ZBEKISTON RESPUBLIKASINING FUQAROLIGI TO‘G‘RISIDAGI QONUN</h1></div>
+    <div class="ribbon">MUHIM MUDDATLAR</div>
+    <div class="rows"></div>
+    <p class="note">O‘RQ-610-son (2020-yil 13-mart); Qonunchilik palatasi 18-fevralda qabul qilgan, Senat 28-fevralda ma’qullagan. Matn lex.uz dagi 2024-yil 20-sentabrdagi O‘RQ-963 gacha bo‘lgan o‘zgartirishlar bilan; 6 va 45-moddalar 2020-yil 1-apreldan amalga kiritilgan</p>
+    <h2>SONLAR VA YOSHLAR</h2>
+    <div class="pct"></div>
+  </section>
+
+  <section id="za" hidden>
+    <div class="title"><h1>O‘ZBEKISTON RESPUBLIKASINING REFERENDUMI TO‘G‘RISIDAGI QONUN</h1></div>
+    <div class="ribbon">MUHIM MUDDATLAR</div>
+    <div class="rows"></div>
+    <p class="note">265-II-son (2001-yil 30-avgust, yangi tahrir); matn lex.uz dagi 2026-yil 14-oktabrdagi O‘RQ-1181 gacha bo‘lgan o‘zgartirishlar bilan. Referendum sanasi — kunlar “referendumga qolgan” vaqt bo‘yicha hisoblanadi</p>
+    <h2>SONLAR, YOSHLAR VA FOIZLAR</h2>
+    <div class="pct"></div>
+  </section>
+
+  <section id="zb" hidden>
+    <div class="title"><h1>JISMONIY VA YURIDIK SHAXSLARNING MUROJAATLARI TO‘G‘RISIDAGI QONUN</h1></div>
+    <div class="ribbon">MUHIM MUDDATLAR</div>
+    <div class="rows"></div>
+    <p class="note">O‘RQ-445-son (2017-yil 11-sentabr, yangi tahrir); matn lex.uz dagi 2026-yil 14-oktabrdagi O‘RQ-1180 gacha bo‘lgan o‘zgartirishlar bilan</p>
+    <h2>SONLAR</h2>
+    <div class="pct"></div>
+  </section>
+
+  <p class="none" id="none" hidden>Hech narsa topilmadi</p>
+  <div class="foot"><b>LEX UP ACADEMY</b><div class="cr"><span>© Xoshimov Baxtiyor</span><span>© Bozorova Charos</span><span>© Quvonchbek Joʻroqulov</span></div><a href="https://t.me/lex_up_bot" target="_blank" rel="noopener">@lex_up_bot</a></div>
+</main>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script>
+(function(){
+const tg=window.Telegram&&Telegram.WebApp,$=id=>document.getElementById(id);
+const main=document.querySelector('main.poster'),gate=$('gate');
+if(tg){tg.ready();tg.expand()}
+function ui(i,t,p,b1,f1,b2,f2){$('gi').textContent=i;$('gt').textContent=t;$('gp').textContent=p;
+ [[$('gb1'),b1,f1],[$('gb2'),b2,f2]].forEach(([el,txt,fn])=>{el.hidden=!txt;el.textContent=txt||'';el.onclick=fn||null})}
+function openLink(u){if(tg&&tg.openTelegramLink&&/^https:\/\/t\.me\//.test(u))tg.openTelegramLink(u);else window.open(u,'_blank')}
+async function check(){
+ ui('⏳','Tekshirilmoqda…','');
+ if(!tg||!tg.initData){ui('🤖','Bot orqali oching','Bu sahifa faqat Telegram bot ichida ishlaydi.','@lex_up_bot',()=>window.open('https://t.me/lex_up_bot','_blank'));return}
+ try{
+  const r=await fetch('/api/check',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({initData:tg.initData})});
+  const j=await r.json();
+  if(j.ok){gate.hidden=true;main.hidden=false;return}
+  if(j.reason==='not_subscribed'){
+   ui('🔒','Majburiy obuna','Davom etish uchun quyidagi kanallarga obuna bo‘ling, so‘ng “Tekshirish” tugmasini bosing.',
+     (j.channels&&j.channels.length>1?'Kanallarni ochish':'Kanalga o‘tish'),()=>openLink(j.channels[0].url),'✅ Tekshirish',check);
+   if(j.channels&&j.channels.length>1){$('gb1').hidden=true;const p=$('gp');p.textContent='Quyidagi kanallarga obuna bo‘ling va “Tekshirish” tugmasini bosing:';
+     j.channels.forEach(c=>{const b=document.createElement('button');b.textContent=c.name;b.className='alt';b.onclick=()=>openLink(c.url);p.after(b)})}
+   return}
+  ui('⚠️','Ruxsat tekshirilmadi','Qayta urinib ko‘ring.','Qayta urinish',check)
+ }catch(e){ui('📡','Aloqa xatosi','Internetni tekshirib, qayta urinib ko‘ring.','Qayta urinish',check)}
+}
+check();
+})();
+</script>
+<script>
+const A=[
+["3 KUN","Tovar ta’mirlanayotgan vaqtda iste’molchiga vaqtincha ayni shunday tovar berish","15-modda"],
+["7 KUN","Nuqsonli tovarni ayni shunday markadagi tovarga almashtirish","14-modda"],
+["10 KUN","Ishlab chiqaruvchi tovar nuqsonlarini bepul bartaraf etishi; maqbul sifatli nooziq-ovqat tovarini almashtirish yoki pulini qaytarish","15, 18-modda"],
+["20 KUN","Sotuvchi nuqsonlarni bepul bartaraf etishi; qo‘shimcha tekshiruv talab qilinganda nuqsonli tovarni almashtirish; xizmatdagi nuqsonlarni bartaraf etish","15, 14, 19-modda"],
+["1 OY","Ayni shunday markadagi tovar bo‘lmaganida almashtirish","14-modda"],
+["2 OY","Cho‘l va olis joylarda tovarni almashtirish talabi bajarilishining eng kech muddati","14-modda"],
+["6 OY","Kafolat va yaroqlilik muddati belgilanmagan tovarlardagi hamda kafolatsiz xizmatdagi nuqsonlar bo‘yicha talab qo‘yish","13, 19-modda"],
+["2 YIL","Ko‘chmas mulkdagi nuqsonlar bo‘yicha talab qo‘yish","13-modda"],
+["10 YIL","Xizmat muddati belgilanmagan tovardagi ishlab chiqaruvchi aybi bilan yuzaga kelgan jiddiy nuqsonlarni bepul bartaraf etishni talab qilish","15-modda"]];
+const B=[
+["30 KUN","Asar chet elda chop etilgach 30 kun ichida O‘zbekistonda ham chop etilsa, bu yerda ham birinchi marta chop etilgan hisoblanadi","4-modda"],
+["6 OY","Efir tashkiloti qisqa muddatli yozuvni tayyorlanganidan keyin 6 oy ichida yo‘q qilishi shart","31-modda"],
+["6 OY","Shartnomada muddat bo‘lmasa, muallif bekor qilish haqida foydalanuvchini kamida 6 oy oldin yozma ogohlantiradi","39-modda"],
+["1 YIL","Audiovizual asarlar prokati uchun haq olish huquqi qoidalari qonun kuchga kirganidan 1 yil o‘tgach amalga kiritiladi","70-modda"],
+["3 YIL","Talab qilib olinmagan haq jamoaviy boshqaruvchi tashkilotda 3 yil saqlanadi","59-modda"],
+["5 YIL","Shartnomada muddat ko‘rsatilmasa, tuzilganidan 5 yil o‘tgach muallif uni bekor qilishi mumkin","39-modda"],
+["10 YIL","Xizmat asari oshkor qilinganidan 10 yil o‘tgach muallif foydalanish va mualliflik haqini olish huquqini to‘liq qo‘lga kiritadi","34-modda"],
+["50 YIL","Taxallus ostida yoki imzosiz asarga mualliflik huquqi; ijrochi, fonogramma tayyorlovchi va efir tashkilotining turdosh huquqlari","35, 54-modda"],
+["70 YIL","Muallifning butun hayoti va vafotidan keyin 70 yil; hammualliflikda oxirgi vafot etgandan keyin 70 yil; muallif vafotidan keyin birinchi marta e’lon qilingan asarda — e’lon qilinganidan keyin 70 yil","35-modda"],
+["MUDDATSIZ","Mualliflik, muallif ismi va obro‘sini himoya qilish huquqi; ijrochining ismi va ijroni buzib ko‘rsatilishidan himoya qilish huquqi","35, 54-modda"]];
+function fill(id,data){document.querySelector('#'+id+' .rows').innerHTML=data.map(r=>`<div class="row"><div class="t${r[0].length>7?' s':''}">${r[0]}</div><div class="d">${r[1]}</div><div class="m">${r[2]}</div></div>`).join('')}
+const C=[
+["3 KUN","Qaror va xulosalar qabul qilingandan keyin 3 kun ichida rasmiy e’lon qilinadi; sud majlisi bayonnomasi majlis tugagandan 3 kun ichida rasmiylashtiriladi","84, 90-modda"],
+["5 KUN","Ajrim nusxasi 5 kun ichida yuboriladi; bayonnoma bilan tanishish va fikr bildirish — 5 kun; sud majlisi xabarnomasi kamida 5 kun oldin yuboriladi","50, 51, 56, 88, 91-modda"],
+["10 KUN","Ishni ko‘rib chiqishga tayinlash ajrimi tayyorlash tugagandan keyin 10 kundan kechiktirmay chiqariladi","56-modda"],
+["15 KUN","Murojaatni dastlabki o‘rganish; Prezident imzolagunga qadar konstitutsiyaviy qonun, xalqaro shartnoma va referendum masalasi bo‘yicha qaror","49, 98, 99-modda"],
+["20 KUN","Ishni sud majlisida ko‘rishga tayyorlash (murojaat qabul qilingan kundan)","55-modda"],
+["1 OY","Murojaatni qabul qilish yoki rad etish ajrimi; Oliy sud murojaati bo‘yicha qaror; hujjatga asoslangan qarorlarni qayta ko‘rib chiqish; Bosh prokuror hujjatini moslashtirish","50, 51, 85, 103, 104-modda"],
+["3 OY","Ishni ko‘rib chiqish muddati; konstitutsiyaga zid hujjatni muvofiqlashtirish; vakolati tugagan sudyaga o‘rtacha ish haqi saqlanishi","45, 85, 18-modda"],
+["1 YIL","Qonun qo‘llanilgan ishda oxirgi sud hujjati qabul qilingandan keyin fuqaro yoki yuridik shaxs shikoyat berishi mumkin","102-modda"],
+["HAR YIL","Konstitutsiyaviy qonuniylik holati haqida axborot 1-chorakda ko‘rib chiqiladi va Oliy Majlis hamda Prezidentga yuboriladi","92, 93-modda"],
+["5 YIL","Sud raisi va o‘rinbosari 5 yilga saylanadi, ikki muddatdan ortiq emas","19-modda"],
+["10 YIL","Sudyalar qayta saylanish huquqisiz 10 yilga saylanadi","7-modda"],
+["35 YOSH","Sudya bo‘lish uchun eng kichik yosh","11-modda"],
+["70 YOSH","Sudya lavozimida bo‘lishning eng yuqori yoshi (qoida tariqasida)","7-modda"]];
+const D=[
+["3 SOAT","Sudya ushlab turilsa, bu haqda Sudyalar oliy kengashiga 3 soat ichida xabar qilinadi","64-modda"],
+["48 SOAT","Shaxs sud qarorisiz 48 soatdan ortiq ushlab turilishi mumkin emas","16-modda"],
+["20 KUN","Plenum qarorlari loyihasi majlisdan 20 kun oldin yuboriladi","21-modda"],
+["30 KUN","Sudyaning yillik ta’tili 30 kalendar kun; 10 yildan ortiq staj bo‘lsa 6 kungacha qo‘shimcha","82-modda"],
+["2 HAFTA","Xalq maslahatchisi yilda ko‘pi bilan 2 haftaga chaqiriladi","59-modda"],
+["1 OY","Prokuratura sudya daxlsizligi buzilgani haqidagi taqdimnomani 1 oy ichida ko‘radi","64-modda"],
+["HAR OY","Oliy sud, viloyat va ma’muriy sudlar rayosati kamida oyda bir marta majlis o‘tkazadi","27, 34, 49-modda"],
+["3 OY","Vakolati tugagan sudyaga o‘rtacha ish haqi ko‘pi bilan 3 oy saqlanadi","85-modda"],
+["4 OY","Oliy sud Plenumi kamida 4 oyda bir marta chaqiriladi","21-modda"],
+["HAR CHORAK","Sud raisi jamoatchilikni sud faoliyati haqida xabardor qiladi","37, 41, 52, 56-modda"],
+["1 YIL","Intizomiy jazodan keyin 1 yil ichida qoidabuzarlik bo‘lmasa, sudya jazolanmagan hisoblanadi","74-modda"],
+["2 YIL","Bir sudda sudyalik muddati odatda kamida 2 yil","73-modda"],
+["2,5 YIL","Xalq maslahatchisi 2,5 yil muddatga saylanadi","59-modda"],
+["5 YIL","Sudya birinchi marta 5 yilga saylanadi; sud raisi va o‘rinbosari 5 yilga (ketma-ket ikki muddatdan ortiq emas); malaka hay’ati 5 yilga; yosh 5 yilgacha uzaytiriladi","71, 72, 80-modda"],
+["10 YIL","Sudya navbatdagi 10 yilga saylanadi, so‘ng muddatsiz davr boshlanadi","71-modda"],
+["6 SUDYA","Tarkibi 6 sudyadan ortiq tuman, shahar, tumanlararo sudda rais o‘rinbosari lavozimi joriy etiladi","39, 54-modda"],
+["STAJ","Oliy sud sudyasi: 15 yil (shundan 7 yil sudya); viloyat sudi: 10 yil (2 yil sudya); tuman sudi: 7 yil","68-modda"],
+["35 YOSH","Sudya va xalq maslahatchisi bo‘lish uchun eng kichik yosh","59, 67-modda"],
+["65/70 YOSH","Eng yuqori yosh: Oliy sud sudyasi 70, boshqa sudlar 65","71-modda"]];
+const E=[
+["3 SOAT","Sudya ushlab turilsa, Kengashga 3 soat ichida xabar qilinadi","18-modda"],
+["1 OY","Huquqni muhofaza organlari va tashkilotlar Kengash so‘roviga 1 oy ichida javob beradi; prokuratura taqdimnomani 1 oy ichida ko‘radi","18-modda"],
+["3 OY","Sudya vakolati tugagach, Kengash nomzodning munosibligini 3 oy ichida ko‘rib chiqadi","24¹-modda"],
+["6 OY","Yangi muddatga nomzod sudya vakolati tugashiga kamida 6 oy qolganda ariza beradi","24¹-modda"],
+["1 YIL","Nomunosib deb rad etilgan nomzod 1 yildan keyin qayta murojaat qilishi mumkin","24-modda"],
+["5 YIL","Kengash a’zosi 5 yilga saylanadi; rais, o‘rinbosar va doimiy a’zo ketma-ket ikki muddatdan ortiq saylanmaydi; sudya yoshi 5 yilgacha uzaytiriladi","5, 7, 27-modda"]];
+function pc(id,a){document.querySelector('#'+id+' .pct').innerHTML=a.map(x=>`<div><strong>${x[0]}</strong>${x[1]}<small>${x[2]}</small></div>`).join('')}
+const F=[
+["10 KUN","Qabul qilingan qonun 10 kundan kechiktirmay Senatga yuboriladi; kelishuv komissiyasi xulosasi 10 kun ichida ko‘riladi; Senat ma’qullagan qonun 10 kundan kechiktirmay Prezidentga yuboriladi","29, 31, 32-modda"],
+["1 OY","Qo‘mita qarorlari davlat organlari tomonidan ko‘rilib, natijasi ko‘pi bilan 1 oy ichida xabar qilinadi","21-modda"],
+["HAR CHORAK","Muxolifat fraksiyasi “hukumat soati” va parlament so‘rovi bo‘yicha kamida bittadan masala kiritadi","25¹-modda"],
+["2 OY","Saylovdan keyingi birinchi majlis 2 oydan kechiktirmay chaqiriladi; palata o‘zini tarqatsa, yangi saylov 2 oy ichida","10, 34-modda"],
+["3 OY","Palata Prezident qarori bilan tarqatilsa, yangi saylov 3 oy mobaynida o‘tkaziladi","34-modda"],
+["60 KUN","Senat qonunni 60 kun ichida ko‘radi; Prezident qonunni 60 kun ichida imzolaydi va e’lon qiladi","32-modda"],
+["5 YIL","Palataning vakolat muddati; deputat bo‘lish uchun kamida 5 yil muqim yashash talab qilinadi","5, 6-modda"],
+["SENT.–IYUN","Navbatdagi sessiya sentabrning birinchi ish kunidan iyunning oxirgi ish kunigacha o‘tkaziladi","10-modda"],
+["2 MUDDAT","Spiker ketma-ket ikki muddatdan ortiq bo‘lishi mumkin emas","13-modda"],
+["25 YOSH","Deputat bo‘lish uchun saylov kuni to‘lgan eng kichik yosh","6-modda"]];
+const G=[
+["10 KUN","Senat ma’qullagan qonun imzolanishi va e’lon qilinishi uchun Prezidentga 10 kun ichida yuboriladi","27-modda"],
+["14 KUN","Prezident qaytargan qonun Senatda 2/3 ovoz bilan qayta ma’qullansa, Prezident uni 14 kun ichida imzolaydi","28-modda"],
+["60 KUN","Prezident qonunni 60 kun ichida imzolaydi va e’lon qiladi","27-modda"],
+["1 OY","Birinchi majlis Senat tarkib topgandan 1 oydan kechiktirmay chaqiriladi; qo‘mita qarorlari natijasi 1 oy ichida xabar qilinadi; Senat o‘zini tarqatsa, yangi tarkib 1 oy ichida shakllanadi","10, 21, 29-modda"],
+["3 OY","Senat Prezident qarori bilan tarqatilsa, yangi tarkib 3 oy mobaynida shakllantiriladi","29-modda"],
+["YILIGA 3×","Senat majlislari yiliga kamida uch marta o‘tkaziladi","10-modda"],
+["5 YIL","Senatning vakolat muddati; senator bo‘lish uchun kamida 5 yil muqim yashash talab qilinadi","5, 6-modda"],
+["2 MUDDAT","Senat Raisi ketma-ket ikki muddatdan ortiq bo‘lishi mumkin emas","13-modda"],
+["25 YOSH","Senator bo‘lish uchun saylov kuni to‘lgan eng kichik yosh","6-modda"]];
+const H=[
+["48 SOAT","Shaxs sud qarorisiz 48 soatdan ortiq ushlab turilishi mumkin emas","27-modda"],
+["3 KUN","Prezident urush holati, safarbarlik yoki favqulodda holat haqidagi qarorini 3 kun ichida Oliy Majlis palatalari tasdig‘iga kiritadi","109-modda"],
+["10 KUN","Qonunchilik palatasi qonunni 10 kundan kechiktirmay Senatga yuboradi; Senat ma’qullagan qonun 10 kundan kechiktirmay Prezidentga yuboriladi; Bosh vazir nomzodi 10 kun ichida ko‘riladi","99, 118-modda"],
+["14 KUN","Prezident qaytargan qonun palatalarda 2/3 ovoz bilan qayta ma’qullansa, Prezident uni 14 kun ichida imzolaydi","99-modda"],
+["1 OY","Senat deputatlar saylanganidan keyin 1 oy ichida saylanadi; Senatning birinchi majlisi 1 oy ichida chaqiriladi; Bosh vazir nomzodi 1 oy ichida taqdim etiladi","96, 118, 128-modda"],
+["2 OY","Qonunchilik palatasining birinchi majlisi saylovdan keyin 2 oydan kechiktirmay chaqiriladi","96-modda"],
+["60 KUN","Senat qonunni 60 kun ichida ko‘radi; Prezident qonunni 60 kun ichida imzolaydi va e’lon qiladi","99-modda"],
+["3 OY","Palata tarqatilsa, yangi saylov 3 oy ichida; Prezident vazifasini bajara olmasa, 3 oy ichida saylov o‘tkaziladi","111, 112-modda"],
+["6 OY","Oliy Majlis Konstitutsiyani o‘zgartirish taklifi bo‘yicha 6 oy mobaynida konstitutsiyaviy qonun qabul qilishi mumkin","155-modda"],
+["1 YIL","Rad etilgan Konstitutsiyani o‘zgartirish taklifi 1 yildan keyingina qayta kiritiladi","155-modda"],
+["YILIGA 3×","Senat majlislari yiliga kamida uch marta o‘tkaziladi","96-modda"],
+["SENT.–IYUN","Qonunchilik palatasi sessiyasi sentabrning birinchi ish kunidan iyunning oxirgi ish kunigacha","96-modda"],
+["OKTABR","Saylov vakolat muddati tugaydigan yilda oktabr oyi uchinchi o‘n kunligining birinchi yakshanbasida o‘tkaziladi","128-modda"],
+["5 YIL","Qonunchilik palatasi, Senat, xalq deputatlari Kengashlari, hokimlar, prokurorlar, MSK, Oliy sud va Sudyalar oliy kengashi raislari, Konstitutsiyaviy sud raisi","91, 120, 121, 129, 132, 134, 135, 144-modda"],
+["7 YIL","Prezident 7 yil muddatga saylanadi","106-modda"],
+["10 YIL","Konstitutsiyaviy sud sudyalari 10 yilga saylanadi; Prezidentlikka nomzod saylovgacha kamida 10 yil muqim yashagan bo‘lishi kerak","106, 132-modda"],
+["2 MUDDAT","Prezident, Spiker, Senat Raisi, hokim, MSK, Oliy sud va Sudyalar oliy kengashi raislari, Bosh prokuror ketma-ket ikki muddatdan ortiq bo‘lishi mumkin emas","100, 101, 106, 120, 121, 129, 134, 135, 144-modda"],
+["18 YOSH","Saylash huquqiga ega bo‘lish yoshi","128-modda"],
+["25 YOSH","Deputat yoki senator bo‘lish uchun saylov kuni to‘lgan yosh (kamida 5 yil muqim yashash bilan)","92-modda"],
+["35 YOSH","Prezident bo‘lish uchun eng kichik yosh","106-modda"]];
+fill('a',A);fill('b',B);fill('c',C);fill('d',D);fill('e',E);fill('f',F);fill('g',G);fill('h',H);
+const A2=[
+["3 KUN","Tovar ta’mirlanayotgan vaqtda iste’molchiga ayni shunday tovar vaqtincha beriladi (nuqsonli tovar qaytarilgach 3 kun ichida); noto‘g‘ri ma’lumot berilsa, to‘g‘ri ma’lumot ko‘pi bilan 3 kunlik muddatda talab qilinadi","15, 7-modda"],
+["7 KUN","Nuqsonli tovarni ayni shunday markadagi tovarga almashtirish","14-modda"],
+["10 KUN","Ishlab chiqaruvchi kafolat muddatidagi nuqsonlarni 10 kun ichida bepul bartaraf etadi; maqbul sifatli nooziq-ovqat tovarini 10 kun ichida almashtirish yoki pulini qaytarish","15, 18-modda"],
+["20 KUN","Sotuvchi nuqsonlarni 20 kun ichida bepul bartaraf etadi; qo‘shimcha tekshiruv zarur bo‘lsa, almashtirish 20 kun ichida; xizmatdagi nuqsonlarni bartaraf etish 20 kun ichida","15, 14, 19-modda"],
+["1 OY","Ayni shunday markadagi tovar bo‘lmasa, almashtirish talabi 1 oy ichida qondiriladi","14-modda"],
+["2 OY","Cho‘l va olis joylarda almashtirish talabi eng kechi 2 oy ichida bajarilishi lozim","14-modda"],
+["6 OY","Kafolat va yaroqlilik muddati belgilanmagan tovardagi nuqsonlar bo‘yicha talab qo‘yish; kafolat muddati bo‘lmagan xizmatdagi nuqsonlar bo‘yicha talab qo‘yish","13, 19-modda"],
+["2 YIL","Ko‘chmas mulkdagi nuqsonlar bo‘yicha talab qo‘yish (shartnomada uzoqroq muddat bo‘lmasa)","13, 19-modda"],
+["10 YIL","Xizmat muddati belgilanmagan tovardagi jiddiy nuqsonlarni bepul bartaraf etishni talab qilish; xavfsizlik va zararni qoplash muddati; ehtiyot qismlar yetkazib berish","15, 11, 12, 20-modda"]];
+const I=[
+["24 SOAT","Chet el davlat va hukumat boshliqlari tashrifidan 24 soat oldin bayroq ko‘tariladi va ular jo‘nab ketgach 24 soat ichida tushiriladi","Bayroq: 6-modda"],
+["06:00–22:00","Bayram kunlari jamoat joylarida bayroq soat 6 da ko‘tarilib, soat 22 da tushiriladi","Bayroq: 6-modda"],
+["08:00","Saylov yoki referendum kuni ovoz berish binolarida madhiya soat 8.00 da ijro etiladi","Madhiya: 3-modda"],
+["06:00 va 24:00","Davlat televideniyesi va radiosi kechayu kunduz ishlasa, madhiya soat 6 da va 24 da, Yangi yil kechasi soat 24 da ijro etiladi","Madhiya: 3-modda"],
+["2,5 METR","Ko‘tarilgan bayroq matosi yer sathidan kamida 2,5 metr balandlikda bo‘lishi kerak","Bayroq: 8-modda"],
+["45°","Bayroq dastasi bino old tomoni bilan ko‘pi bilan 45 gradusli burchak hosil qiladi","Bayroq: 8-modda"],
+["MOTAM","Dastaga bayroq enining 1/20 qismi kenglikda qora tasma bog‘lanadi; flagshtokda bayroq uzunlikning 1/3 qismicha tushiriladi","Bayroq: 9-modda"]];
+fill('i',I);
+pc('i',[["250×125","sm: bayroqning uzunligi va kengligi","4-modda"],["40 sm","har bir en kengligi; qizil hoshiya 2,5 sm","4-modda"],["12","ta besh qirrali oq yulduz yangi oy yonida (3, 4 va 5 tadan qatorda)","4-modda"],["75×30","sm: yangi oy va yulduzlar sig‘adigan to‘g‘ri to‘rtburchak","4-modda"],["20 va 30","sm: yangi oy dastadan masofasi va diametri; yulduz diametri 6 sm","4-modda"],["3,5 sm","quyi qator yulduzlar yangi oyning pastki uchidan masofasi","4-modda"]]);
+const J=[
+["3 KUN","Ekspert xulosani 3 kun ichida maxsus organga yuboradi; organ uni olgach 3 kun ichida murojaat qilganga yuboradi","21-modda"],
+["5 KUN","Axborot mahsulotini ekspertizadan o‘tkazish haqidagi qaror murojaatdan ko‘pi bilan 5 kun ichida qabul qilinadi","21-modda"],
+["30 KUN","Ekspertiza o‘tkazish muddati murojaat kelgandan 30 kundan oshmasligi kerak","21-modda"],
+["6 OY","Qonun rasmiy e’lon qilingan kundan 6 oy o‘tgach kuchga kiradi","27-modda"],
+["18 YOSH","18 yoshga to‘lmagan shaxslar bolalar hisoblanadi","4-modda"],
+["TARQATISHDAN OLDIN","Axborot mahsulotining yoshga oid tasnifi O‘zbekistonda tarqatish boshlanguniga qadar belgilanadi","17-modda"]];
+fill('j',J);
+pc('j',[["0+","7 yoshga to‘lmagan bolalar uchun","17-modda"],["7+","7 yoshga to‘lgan bolalar uchun","17-modda"],["12+","12 yoshga to‘lgan bolalar uchun","17-modda"],["16+","16 yoshga to‘lgan bolalar uchun","17-modda"],["18+","bolalar uchun taqiqlangan axborot mahsuloti","17-modda"],["< 18","yoshgacha bo‘lganlar bolalar hisoblanadi","4-modda"]]);
+const K=[
+["2 HAFTA","Shartnomaning asl nusxasi imzolangan kundan 2 hafta ichida Tashqi ishlar vazirligiga saqlashga topshiriladi; ko‘chirma nusxalar kuchga kirgan kundan 2 hafta ichida davlat organlariga yuboriladi","31-modda"],
+["2 HAFTA","Inventarizatsiya paytida davlat organlari Tashqi ishlar vazirligi so‘rovnomasiga 2 hafta ichida axborot beradi","37-modda"],
+["31-DEKABR","Davlat organlari har yili 31-dekabrga qadar xalqaro shartnomalar bajarilishi haqida Tashqi ishlar vazirligiga axborot yuboradi","36-modda"],
+["1-MART","Tashqi ishlar vazirligi har yili 1-martgacha Vazirlar Mahkamasiga umumlashtirilgan axborotni takliflar bilan kiritadi","36-modda"],
+["12 OY","Shartnomani denonsatsiya qilish yoki undan chiqish niyati haqida kamida 12 oy oldin xabardor qilinadi","41-modda"]];
+fill('k',K);
+pc('k',[["3","xil shartnoma: davlatlararo, hukumatlararo va idoralararo","7-modda"],["5","turdagi shartnoma ratifikatsiya qilinadi (18-moddada sanab o‘tilgan)","18-modda"]]);
+const L=[
+["10 ISH KUNI","Zararli faoliyatni (favqulodda vaziyat, epidemiya yoki aholi hayotiga xavf bo‘lganda) sudsiz ko‘pi bilan 10 ish kuniga to‘xtatib qo‘yish; shu muddatga moliyalashtirishni to‘xtatish","10, 48, 50-modda"],
+["1 OY","Moliyaviy sanksiya qarori olingan kundan 1 oy ichida ixtiyoriy to‘lanmasa, masala sudda hal etiladi","50¹, 61-modda"],
+["500 m²","va undan katta qurilish maydonida chang va qum ko‘tarilishini bartaraf etish majburiy","58-modda"]];
+fill('l',L);
+pc('l',[["100–300 BHM","geoaxborot bazasiga ma’lumot kiritmaganlik uchun jarima (atrof-muhitga ta’sirning I va II toifasi)","50¹-modda"],["2× / 4× / 6× / 10×","havoga normativdan ortiq chiqarilsa, kompensatsiya to‘lovining: IV / III / II / I toifa uchun","57-modda"],["3×","daryo o‘zanlari tartibi buzilsa — zararning 3 baravari; qurilish maydonida — kompensatsiya to‘lovining 3 baravari","54, 58-modda"],["5×","daraxt va butalarni noqonuniy kesish — zararning 5 baravari; yoqish va chiqindi qoidalarini buzish — kompensatsiya to‘lovining 5 baravari","56, 59, 60-modda"],["10×","suvni ifloslantirish — kompensatsiya to‘lovining 10 baravari; qimmatbaho daraxt va butalar — zararning 10 baravari","55, 56-modda"]]);
+const M=[
+["24 SOAT","Harakatlanish erkinligi cheklangan shaxslarning Ombudsmanga murojaatlari 24 soatdan kechiktirmay, muhrlangan holda yuboriladi","23-modda"],
+["10 KUN","Talabnoma (qiynoqqa solish hollari bo‘yicha) bo‘yicha ko‘rilgan choralar haqida 10 kundan kechiktirmay xabar qilinadi; palata qarori 10 kun ichida Ombudsmanga yuboriladi","32, 54-modda"],
+["15 KUN","Taqdimnoma bo‘yicha ko‘rilgan choralar haqida 15 kundan kechiktirmay yozma xabar qilinadi","30-modda"],
+["1 OY","Ombudsman xulosasiga tashkilot 1 oydan kechiktirmay asoslantirilgan javob beradi; murojaatlar qutisi oyda kamida bir marta ochiladi","27, 24-modda"],
+["HAR CHORAK","Ombudsman murojaatlar va o‘z tashabbusi bilan tekshiruv materiallarini har chorakda umumlashtiradi","35-modda"],
+["15-FEVRAL","Ombudsman faoliyati haqidagi ma’ruzani har yili hisobot yilidan keyingi yilning 15-fevralidan kechiktirmay taqdim etadi","14-modda"],
+["1 YIL","Shikoyat huquqlar buzilgani ma’lum bo‘lgan yoki oxirgi qaror qabul qilingan paytdan 1 yil ichida beriladi","20-modda"],
+["5 YIL","Ombudsman va uning o‘rinbosari 5 yil muddatga saylanadi; nomzod kamida 5 yil muqim yashagan bo‘lishi kerak","5, 6, 8-modda"],
+["2 MUDDAT","Ombudsman ketma-ket ikki muddatdan ortiq saylanishi mumkin emas","6-modda"],
+["30 YOSH","Ombudsman bo‘lish uchun saylanish kuni to‘lgan eng kichik yosh","5-modda"]];
+fill('m',M);
+pc('m',[["40%","Jamoatchilik guruhi a’zolarining kamida 40 foizi ayollar bo‘lishi kerak","48-modda"],["BOJSIZ","Ombudsmanga berilgan shikoyat uchun davlat boji undirilmaydi","21-modda"]]);
+const N=[
+["10 KUN","Qonunchilik palatasi Bosh vazir nomzodini taqdimnoma kiritilgan kundan 10 kun ichida ko‘rib chiqadi","7-modda"],
+["1 OY","Bosh vazir nomzodi palatalar organlari shakllangandan yoki Bosh vazir ozod etilgandan (hukumat iste’fosidan) keyin 1 oy ichida taqdim etiladi","7-modda"],
+["HAR HAFTA","Vazirlar Mahkamasi Rayosatining majlislari har haftada o‘tkaziladi","35-modda"],
+["HAR CHORAK","Jismoniy va yuridik shaxslar murojaatlarini ko‘rib chiqish holati Rayosat majlisida yoki selektor yig‘ilishida har chorakda ko‘riladi","46-modda"],
+["HAR YARIM YIL","Bosh vazir hukumat a’zolari bilan Qonunchilik palatasiga Prezident Murojaatnomasidan kelib chiqadigan davlat dasturi bajarilishi haqida hisobot beradi","22, 39-modda"],
+["HAR YIL","Vazirlar Mahkamasi Qonunchilik palatasiga mamlakat ijtimoiy-iqtisodiy hayotining eng muhim masalalari bo‘yicha yillik ma’ruza taqdim etadi","9, 22, 39-modda"],
+["3 MARTA","Bosh vazir nomzodi uch marta rad etilsa, Prezident Bosh vazirni tayinlaydi va Qonunchilik palatasini tarqatib yuborishga haqli","7-modda"]];
+fill('n',N);
+pc('n',[["1/3","deputatlar Bosh vazirga ishonchsizlik votumi masalasini kiritishi uchun","7-modda"],["2/3","ishonchsizlik votumi qabul qilinishi uchun; fraksiyalar tashabbusi bilan Bosh vazirni ozod etish uchun 2/3 dan ko‘prog‘i","7, 8-modda"],["1/2+","deputatlar umumiy sonining yarmidan ko‘pi ovozi bilan Bosh vazir nomzodi ma’qullanadi","7-modda"]]);
+fill('a',A2);
+document.getElementById('a').insertAdjacentHTML('beforeend','<h2>FOIZ VA MIQDORLAR</h2><div class="pct"></div>');
+pc('a',[["0,5%","tovarni topshirish kechiktirilsa, har bir vaqt birligi uchun penya","12¹-modda"],["1%","har bir kechiktirilgan kun uchun neustoyka (tovar bahosi yoki ish qiymatidan)","14, 15, 19, 28¹-modda"],["≤ narx","penya va neustoyka tovar yoki ish bahosidan oshib ketmaydi","12¹, 19-modda"],["5 KG","dan og‘ir yoki hajmi katta tovarni ta’mirga eltish va qaytarish sotuvchi hisobidan","17-modda"],["2×","ijrochi ashyoni yo‘qotsa, uning qiymatini ikki baravar to‘laydi","19-modda"]]);
+pc('h',[["150","nafar deputat Qonunchilik palatasida","92-modda"],["4 + 9","har hududdan 4 senator; 9 senatorni Prezident tayinlaydi","92-modda"],["100 000","nafardan kam bo‘lmagan fuqaro qonunchilik taklifi kiritishi mumkin","98-modda"],["1/3","deputatlar Bosh vazirga ishonchsizlik votumi masalasini kiritishi mumkin","119-modda"],["2/3","Konstitutsiyani o‘zgartirish, ishonchsizlik votumi, qonunni qayta ma’qullash, o‘zini tarqatish, Spiker va Senat Raisini chaqirib olish","94, 95, 99, 119, 154-modda"],["1/2+","palata majlisi vakolatli; Bosh vazir nomzodi uchun ovoz; nomzod 3 marta rad etilsa, Prezident palatani tarqatishi mumkin","96, 118-modda"]]);
+pc('g',[["4","nafardan senator har bir hududdan (Qoraqalpog‘iston, viloyatlar, Toshkent shahri)","2-modda"],["9","nafar senatorni Prezident tayinlaydi","2-modda"],["25","nafargacha senator Senatda doimiy asosda ishlaydi","6-modda"],["1/3","senatorlar taklifi bilan navbatdan tashqari majlis chaqiriladi","10-modda"],["2/3","qo‘shma majlis; Konstitutsiya va konstitutsiyaviy qonunni ma’qullash; Prezident qaytargan qonunni qayta ma’qullash; Raisni chaqirib olish; o‘zini tarqatish","10, 11, 13, 23, 28, 29-modda"],["1/2","qo‘mita a’zolarining kamida yarmi hozir bo‘lsa, qo‘mita majlisi vakolatli","20-modda"]]);
+pc('f',[["150","nafar deputat","2-modda"],["2/3","Konstitutsiya va konstitutsiyaviy qonun uchun; Senat rad etgan qonunni qayta ma’qullash; Spikerni chaqirib olish; o‘zini tarqatish","13, 29, 34-modda"],["5+","deputat fraksiya tuzishi mumkin; kamida 5 nafar","24-modda"],["100 000","nafardan kam bo‘lmagan fuqaro qonunchilik taklifi kiritishi mumkin","33¹-modda"],["1 + 2","muxolifatga bitta qo‘mita raisi va ikkita o‘rinbosar lavozimi","17, 25¹-modda"],["2/3","a’zo qatnashsa palatalar qo‘shma majlisi vakolatli","11-modda"]]);
+pc('c',[["9","nafar sudya: rais va o‘rinbosarni qo‘shgan holda","6-modda"],["5+","sudya qatnashsa sud majlisi vakolatli","31-modda"],["1/4","deputatlar yoki senatorlar guruhi murojaat qilishi uchun (kamida 3 nafar sudya ham murojaat qilishi mumkin — 101-moddaning 4-qismi bo‘yicha)","42-modda"]]);
+pc('d',[["30%","o‘rtacha oylik ish haqidan ortiq bo‘lmagan jarima (intizomiy jazo)","76-modda"],["2/3","Plenum a’zolari hozir bo‘lsa, Plenum vakolatli","22-modda"],["50/25/5","oylik ish haqi: sudya sug‘urta summalari (halok bo‘lsa / og‘ir / yengil)","84-modda"]]);
+pc('e',[["21","nafar: rais, o‘rinbosar, kotib va a’zolar","5-modda"],["11 + 7","a’zo sudyalar orasidan va jamoatchilik vakillaridan","5-modda"],["2/3","a’zolar qatnashsa majlis vakolatli","14-modda"]]);
+const O=[
+["1 SUTKA","Advokatga nisbatan ayblov hukmi qonuniy kuchga kirsa, sudya Adliya vazirligi va Advokatlar palatasini 1 sutka ichida yozma xabardor qiladi","10-modda"],
+["2 ISH KUNI","Advokatlik guvohnomasi tuzilma ro‘yxatdan o‘tkazilgani yoki advokat tuzilmaga kirgani tasdiqlangan paytdan 2 ish kuni ichida beriladi","3¹-modda"],
+["3 KUN","Advokat maqomi berilgani haqida Palatalar boshqarmasi 3 kunda xabardor qilinadi; maqom to‘xtatilganda guvohnoma 3 kunda olib qo‘yiladi; litsenziya tugatilganda boshqarma 3 kunda xabardor qilinadi","3¹, 13¹, 16-modda"],
+["3 ISH KUNI","Ish bo‘yicha surishtiruv, tergov yoki sud boshlanganini tasdiqlovchi hujjat bilan yuborilgan advokat so‘roviga axborot 3 ish kunidan kechiktirmay beriladi","7¹-modda"],
+["5 KUN","So‘ralgan axborot bo‘lmasa, bu haqda advokatga so‘rov olingan kundan 5 kundan kechiktirmay xabar qilinadi","7¹-modda"],
+["15 KUN","Advokat so‘roviga axborot (hujjatlar) so‘rov olingan sanadan 15 kundan kechiktirmay taqdim etiladi","7¹-modda"],
+["1 OY","Sheriklik shartnomasi tugagach, yangi shartnoma 1 oy ichida tuzilmasa, advokatlik firmasi boshqa shaklga o‘zgartiriladi yoki tugatiladi; 1 oydan ortiq ozod bo‘lish asosi bo‘lsa, maqom arizaga binoan to‘xtatilishi mumkin","4²,13¹-modda"],
+["3 OY","Stajirovka kamida 3 oy; imtihondan keyin litsenziya uchun 3 oy ichida murojaat; litsenziyadan keyin qasamyod va tuzilma uchun 3 oy; davlat boji 3 oy ichida to‘lanmasa litsenziya tugatiladi; maqom to‘xtatilishi sabablari tugagach 3 oy ichida faoliyatga kirishish; tuzilma tugasa boshqasiga kirish ko‘pi bilan 3 oy","3¹, 13¹, 16-modda"],
+["6 OY","Imtihonni qayta topshirish kamida 6 oydan keyin; litsenziyani to‘xtatib turish 6 oydan oshmaydi; kasbiy vazifani 6 oy uzrsiz bajarmaslik litsenziyani tugatish asosi; intizomiy jazo qoidabuzarlikdan 6 oy o‘tgach qo‘llanilmaydi","3¹, 14, 15, 16-modda"],
+["1 YIL","Og‘ir kasallik sababli maqomni to‘xtatib turish ko‘pi bilan 1 yil","13¹-modda"],
+["2 YIL","Moliya-xo‘jalik faoliyati tekshiruvi bo‘yicha intizomiy jazo qoidabuzarlikdan 2 yil o‘tgach qo‘llanilmaydi","14-modda"],
+["3 YIL","Kasbiy malaka oshirish kamida 3 yilda bir marta; stajyor olish uchun advokat staji kamida 3 yil; sudya, tergovchi, prokuror yoki yuridik xizmat xodimi sifatida 3 yil staj bo‘lsa stajirovkasiz imtihon; o‘qish uchun maqom to‘xtatilishi ko‘pi bilan 3 yil; ayrim asoslarda litsenziya tugatilsa 3 yil talabgor bo‘lolmaydi","3¹, 7, 8¹, 13¹, 16-modda"],
+["5 YIL","Advokatlar palatasi Konferensiyasi kamida 5 yilda bir marta chaqiriladi; Palata raisi 5 yilga saylanadi","12³-modda"],
+["2 MUDDAT","Ayni bir shaxs ketma-ket ikki muddatdan ortiq Palata raisi bo‘lishi mumkin emas","12³-modda"]];
+fill('o',O);
+pc('o',[["10+","advokatlar hay‘ati a’zolari soni kamida 10 ta bo‘lishi kerak","4³-modda"],["1","advokat faoliyatini faqat bitta advokatlik tuzilmasida amalga oshiradi","4-modda"],["TOQ","malaka komissiyalari va Oliy malaka komissiyasi a’zolari soni toq bo‘ladi","13-modda"],["3","ish stajiga ega bo‘lganlar uchun: stajirovkasiz imtihon uchun staj (yil)","3¹-modda"]]);
+const P=[
+["3 KUN","Protestni ko‘rib chiqish natijalari haqida prokurorga 3 kun ichida yozma xabar beriladi; ma’muriy yoki intizomiy javobgarlik haqidagi qaror natijasi ham 3 kunda xabar qilinadi","38, 39-modda"],
+["10 KUN","Prokuror protesti kelib tushgan vaqtdan 10 kundan kechiktirmay ko‘rib chiqiladi (favqulodda hollarda qisqaroq muddat belgilanishi mumkin)","38-modda"],
+["15 KUN","Ma’muriy yoki intizomiy javobgarlik to‘g‘risidagi ishni qo‘zg‘atish haqidagi prokuror qarori 15 kun ichida ko‘rib chiqiladi","39-modda"],
+["1 OY","Taqdimnoma bo‘yicha ko‘rilgan choralar haqida 1 oy ichida prokurorga xabar beriladi; protest rad etilgani haqida xabar olingandan keyin prokuror 1 oy ichida sudga ariza bilan murojaat etishi mumkin","38, 40-modda"],
+["HAR OY","Prokuror jinoyat haqidagi ariza va xabarlarni qabul qilish, ro‘yxatga olish va hal etish talablari ijrosini oyda kamida bir marta tekshiradi","28-modda"],
+["6 OY","Bosh prokuror prokuratura organlari amalga oshirgan ishlar haqida Prezidentga har olti oyda axborot taqdim etadi","14-modda"],
+["HAR YIL","Qoraqalpog‘iston, viloyat, Toshkent shahar, tuman va shahar prokurorlari o‘z faoliyati haqida har yili tegishli Kengashlarga axborot taqdim etadi","5-modda"],
+["2 MARTA","Prokurorlar faoliyati vakolat muddati ichida yuqori turuvchi prokuror tomonidan kamida ikki marta kompleks o‘rganiladi","45-modda"],
+["5 YIL","Bosh prokuror, Harbiy va Transport prokurori, Qoraqalpog‘iston, viloyat, Toshkent shahar, tuman va shahar prokurorlarining vakolat muddati","11-modda"],
+["2 MUDDAT","Ayni bir shaxs surunkasiga ikki muddatdan ortiq Bosh prokuror lavozimini egallashi mumkin emas","12-modda"],
+["25 YOSH","Bosh, Harbiy, Transport, Qoraqalpog‘iston, viloyat, Toshkent shahar, tuman va shahar prokurorligi lavozimiga tayinlanish uchun eng kichik yosh","43-modda"],
+["30 KUN","Yillik haq to‘lanadigan ta’til 30 kalendar kun; staj 10 yildan oshsa +5, 15 yildan oshsa +10, 20 yildan oshsa +15 kalendar kun","50-modda"]];
+const Q=[
+["SHU KUN","Haq to‘langach, zarur hujjatlar taqdim etilgan kuni notarial harakat amalga oshiriladi; ma’lumotlar harakat kunidan kechiktirmay yagona axborot tizimiga kiritiladi","31, 22²-modda"],
+["3 KUN","Xususiy notarius idora tashkil etgach 3 kun ichida adliya organini xabardor qiladi; adliya organi maqom to‘xtatilishi yoki tugatilishi haqida Notarial palatani 3 kunda xabardor qiladi","15¹, 15², 15³-modda"],
+["10 KUN","Xizmat tekshiruvi davrida litsenziya ko‘pi bilan 10 kunga to‘xtatiladi; da’vo istagidagi shaxs arizasiga ko‘ra notarial harakat bir marta ko‘pi bilan 10 kunga kechiktiriladi; 10 kundan ortiq to‘xtatilgan notarius hujjatlari boshqasiga o‘tadi","15², 31, 18-modda"],
+["1 OY","Notarial harakatni kechiktirish muddati 1 oydan oshmaydi; imtihondan o‘tgan talabgor 1 oy ichida litsenziya uchun murojaat etadi; badal 1 oydan ortiq to‘lanmasa, litsenziya to‘xtatiladi","31, 15¹, 15²-modda"],
+["3 OY","Litsenziya olgan notarius 3 oy ichida idora tashkil etib, faoliyatni boshlaydi; badal to‘lanmasa, litsenziya 3 oygacha to‘xtatiladi","15¹, 15²-modda"],
+["6 OY","Imtihonni qayta topshirish kamida 6 oydan keyin; litsenziyani to‘xtatish 6 oydan oshmaydi; vazifani 6 oy uzrsiz bajarmaslik litsenziyani tugatish asosi; merosga bo‘lgan huquq haqidagi guvohnoma meros ochilganidan 6 oy o‘tgach beriladi","15¹, 15², 15³, 58-modda"],
+["1 YIL","Notarius bo‘lish uchun notarial idorada kamida 1 yil stajirovka o‘talishi kerak","2-modda"],
+["2 YIL","Litsenziya olgan notarius idora tashkil etilgan notarial okrugda kamida 2 yil ishlab beradi","18-modda"],
+["3 YIL","Yuridik staj kamida 3 yil; notarius malakasini 3 yilda kamida 1 marta oshiradi; ish hujjatlari 3 yildan keyin idoraviy arxivga topshiriladi; kasbga mos kelmagan qilmish uchun vakolati tugatilgan shaxs 3 yil notarius bo‘la olmaydi","2, 18, 10-modda"],
+["5 YIL","Sudyalik lavozimida 5 yil ishlaganlar stajirovkadan ozod; Notarial palata Konferensiyasi kamida 5 yilda bir marta chaqiriladi; Palata raisi 5 yilga saylanadi","2, 22⁶-modda"],
+["2 MUDDAT","Ayni bir shaxs ketma-ket ikki muddatdan ortiq Notarial palata raisi bo‘lishi mumkin emas","22⁶-modda"],
+["25–65 YOSH","Notarius bo‘lish uchun 25 yoshdan kichik va 65 yoshdan katta bo‘lmaslik; 65 yoshga to‘lganda litsenziya tugatiladi","2, 15³-modda"]];
+fill('p',P);fill('q',Q);
+pc('p',[["5 TA","prokuror nazorati hujjatlari: protest, qaror, taqdimnoma, ariza va ogohlantiruv","37-modda"],["25×","oylik ish haqining 25 baravari: kasbiy faoliyatni istisno etadigan darajada mayib bo‘lganda sug‘urta summasi","51-modda"],["5×","oylik ish haqining 5 baravari: mehnat qobiliyatini yo‘qotishga olib kelmaydigan jarohat uchun","51-modda"],["BOJSIZ","prokuror arizasidan davlat boji olinmaydi","41-modda"]]);
+pc('q',[["11","nafar a’zodan iborat Oliy malaka komissiyasi","3¹-modda"],["5–9","nafar toq sonli a’zolardan iborat malaka komissiyalari","3¹-modda"],["×1000 BHM","sug‘urta summasi: Toshkent, Nukus va viloyat markazlarida kamida bazaviy hisoblash miqdorining 1000 baravari","19¹-modda"],["×500 BHM","sug‘urta summasi: boshqa aholi punktlarida kamida 500 baravar","19¹-modda"],["3","ta fond Notarial palata huzurida: Kompensatsiya, ijtimoiy himoya va Davlat notarial idoralarini qo‘llab-quvvatlash fondlari","22⁷-modda"],["15","ta notarial harakat konsullar tomonidan amalga oshiriladi","28-modda"]]);
+const R=[
+["24 SOAT","Turar joy va boshqa obyektlarga to‘siqsiz kirilganda, shuningdek egasining roziligisiz yoki u yo‘qligida kirilgan barcha hollarda prokurorga 24 soat ichida (yozma shaklda) xabar beriladi","23, 24-modda"],
+["DARHOL","Jismoniy kuch, maxsus vosita yoki o‘qotar qurol qo‘llangan har bir holda harbiy xizmatchi bevosita boshlig‘iga, zarar yetkazilgan hamda qurol qo‘llangan barcha hollarda prokurorga darhol xabar beriladi","25-modda"],
+["E’LON KUNI","Qonun rasmiy e’lon qilingan kundan e’tiboran kuchga kirgan (2018-yil 5-aprelda imzolangan)","48-modda"]];
+fill('r',R);
+pc('r',[["9 / 48","bob va modda: qonun 9 bobdan va 48 moddadan iborat","1–48-modda"],["4","ta asosiy tushuncha: davlat xavfsizligi, davlat manfaatlari, kontrrazvedka va razvedka faoliyati","4-modda"],["7","ta asosiy prinsip: qonuniylik, huquq va erkinliklarga rioya, fuqarolar yordamiga tayanish, profilaktika ustuvorligi, yagonalik, mustaqillik, konspiratsiya","6-modda"],["13","ta asosiy faoliyat yo‘nalishi","5-modda"],["1 kun = 2 kun","tezkor tadbirlar ko‘ruvchi maxsus guruhlar harbiy xizmatchilari uchun pensiya xizmat muddatida xizmatning bir kuni ikki kunga hisoblanadi","35-modda"],["1 kun = 3 kun","jangovar harakatlarda yoki terrorchilikka qarshi operatsiyalarda ishtirok etgan vaqtda xizmatning bir kuni uch kunga hisoblanadi","35-modda"]]);
+const S=[
+["1 SOAT","Davlat xizmatlari markazi tasdiqnoma arizasini to‘ldirilgan paytdan 1 soat ichida vazirlik va hududiy mehnat organiga yuboradi; tayyor tasdiqnomani olgach 1 soat ichida ish beruvchiga jo‘natadi","111-modda"],
+["1 ISH KUNI","Ssuda berish rad etilsa, rad etish sabablari ko‘rsatilgan xabarnoma 1 ish kuni ichida yuboriladi","24-modda"],
+["2 KUN","Ishsiz deb e’tirof etilgan shaxs qaror haqida 2 kundan kechiktirmay xabardor qilinadi","44-modda"],
+["3 KUN","Ish qidiruvchi yo‘llanmani olgach 3 kun ichida murojaat etadi va rad etilgan talonni 3 kunda qaytaradi; nafaqa oluvchi o‘zgarishlar haqida 3 kunda xabar beradi; akkreditatsiya natijasi haqida 3 kunda xabardor qilinadi; malaka pasporti 3 kunlik muddatda beriladi","34, 54, 82, 84-modda"],
+["3 ISH KUNI","Kasbiy standart davlat ro‘yxatidan o‘tgach, ishlab chiquvchiga 3 ish kuni davomida axborot yuboriladi","90-modda"],
+["5 KUN","Ish beruvchi yo‘llanma bo‘yicha ishga olgach 5 kundan kechiktirmay mahalliy mehnat organini xabardor qiladi; akkreditatsiya arizasi takroran 5 kun ichida ko‘riladi","34, 82-modda"],
+["5 ISH KUNI","Kurs tugagach hujjat nusxasi 5 ish kunida taqdim etiladi; baholash markazi ariza beruvchini 5 ish kunida xabardor qiladi; hududiy organ tasdiqnoma arizasini 5 ish kunida o‘rganadi; tasdiqnoma yig‘imi 5 ish kunida to‘lanadi","49, 83, 111-modda"],
+["10 KUN","Ish qidiruvchi ro‘yxatga olingan kundan 10 kun ichida hisobdan chiqarilishi mumkin; dastlabki 10 kunda maqbul ish taklif etilmasa, ishsiz deb e’tirof etish qarori 11-kundan kechiktirmay chiqariladi; 10 kun ichida maqbul ishdan uzrsiz 2 marta bosh tortgan yoki kelmagan shaxs ishsiz deb e’tirof etilmaydi","30, 44, 45-modda"],
+["10 KUN","Zaxiraga qo‘yiladigan ish o‘rinlarining tayyorligi yil boshlanishidan kamida 10 kun oldin ta’minlanadi; bo‘shagan zaxira o‘rni haqida va 1-chorak tugagach 10 kun ichida mehnat organi xabardor qilinadi","40-modda"],
+["10 KALENDAR KUN","Malaka razryadi (toifasi) imtihoni natijasiga shikoyat xabardor qilingan sanadan 10 kalendar kun ichida beriladi; kasbiy standart loyihasi bo‘yicha fikr-mulohazalar 10 kalendar kunda yuboriladi","84, 90-modda"],
+["15 KUN","Akkreditatsiya arizasi hujjatlar kelgan kundan 15 kun ichida Respublika kengashi tomonidan ko‘riladi","82-modda"],
+["15 ISH KUNI","Vazirlik chet ellik ishchiga mehnat faoliyati tasdiqnomasi bo‘yicha arizani 15 ish kuni ichida ko‘rib chiqadi","111-modda"],
+["20 ISH KUNI","Tasdiqnomani uzaytirish uchun ish beruvchi uning muddati tugashidan 20 ish kuni oldin murojaat qiladi","112-modda"],
+["30 KALENDAR KUN","Ayrim asoslarda hisobdan chiqarilgan yoki ishsiz deb e’tirof etilmagan shaxs 30 kalendar kundan keyin qayta ro‘yxatdan o‘tadi; ishdan bo‘shatilgan xodim 30 kalendar kun ichida ro‘yxatdan o‘tsa, qo‘shimcha kafolatlar beriladi; akkreditatsiya rad etilsa, kamchilik 30 kalendar kunda bartaraf etiladi","30, 45, 48–50, 53, 82-modda"],
+["30 ISH KUNI","Shartnoma muddatidan oldin bekor qilingach, yuqori malakali va malakali mutaxassislar 30 ish kuni ichida yangi ish beruvchi topishga haqli","112-modda"],
+["2 HAFTA","Ishsizlik nafaqasi davrida ikki haftada kamida 1 marta murojaat etiladi (oyda kamida 2 marta kelish); jamoat ishlari uchun mehnat shartnomasi kamida 2 haftaga tuziladi","46, 51, 61-modda"],
+["4 HAFTA","Qisqa muddatli va maqsadli o‘qitish — 4 haftagacha davom etadi","67-modda"],
+["5–25 HAFTA","O‘rta muddatli o‘qitish 5 haftadan 25 haftagacha; ishlab chiqarishda kasbga o‘qitish (stajirovka) 25 haftagacha","67-modda"],
+["26 HAFTA","Ishsizlik nafaqasi 12 oylik davrda ko‘pi bilan 26 kalendar hafta to‘lanadi; stipendiya ham, qoida tariqasida, 26 kalendar haftagacha","51, 73-modda"],
+["30–40 HAFTA","Uzoq muddatli o‘qitish 30 haftadan 40 haftagacha davom etadi","67-modda"],
+["HAR OY","Ish beruvchi bo‘sh ish o‘rinlari haqida har oyda axborot beradi; zaxira ish o‘rinlariga joylashtirish haqida keyingi oyning 5-sanasigacha; jamoat ishlari hujjatlari va baholash markazlari hisoboti har oyda; jamoat ishlari monitoringi oyda 1 marta","13, 40, 60, 87-modda"],
+["HAR CHORAK","Mehnat organlari Soliq qo‘mitasi bilan birga yuqori malakali va malakali mutaxassislar daromadidan to‘langan soliqlarni tekshiradi","108-modda"],
+["2 OY","Xodimlarni ishdan bo‘shatishdan kamida 2 oy oldin mehnat organiga va kasaba uyushmasiga axborot beriladi; bo‘shatilgan xodimga o‘rtacha oylik ish haqi ko‘pi bilan 2 oy saqlanadi (30 kalendar kunda ro‘yxatga olinsa, 3-oy uchun ham)","13, 17, 49-modda"],
+["3 OY","Ishdan bo‘shatilganlarga 3 oylik davr tugagach ish topilmasa, ular ishsiz deb e’tirof etiladi; uzrsiz kelmagan ishsizning nafaqasi 3 oygacha to‘xtatilishi mumkin; hisob xatosi tufayli ortiqcha to‘langan summani ushlab qolish qarori 3 oy ichida chiqariladi; qonun e’lon qilinganidan 3 oy o‘tgach kuchga kirgan","49, 53, 55, 57, 123-modda"],
+["5 OY","Jamoat birlashmalari zaxira ish o‘rinlari bo‘yicha takliflarni kalendar yil boshlanishidan kamida 5 oy oldin kiritadi","39-modda"],
+["6 OY","Ommaviy ishdan bo‘shatishni 6 oygacha to‘xtatib turish mumkin; ish beruvchiga subsidiya har bir xodim uchun 6 oy davomida; jamoat ishlariga muddatli mehnat shartnomasi ko‘pi bilan 6 oyga (hududiy dasturlarda 11 oygacha)","17, 18, 49, 61-modda"],
+["1 YIL","Boshqa chet ellik fuqarolar uchun mehnat faoliyati tasdiqnomasi ko‘pi bilan 1 yilga beriladi","113-modda"],
+["3 YIL","Ssuda ko‘pi bilan 3 yilga beriladi; yuqori malakali va malakali mutaxassislar tasdiqnomasi ko‘pi bilan 3 yilga; baholash markazi mutaxassisi kamida 3 yillik amaliy staj","24, 81, 113-modda"],
+["5 YIL","Baholash markazi akkreditatsiyasi 5 yilga beriladi; kasbiy standartlar 5 yilda kamida 1 marta qayta ko‘rib chiqiladi; yuqori malakali va malakali mutaxassis kamida 5 yillik ish tajribasiga ega bo‘lishi kerak","82, 91, 109-modda"],
+["10 YIL","Malakani baholash markazida ariza va hujjatlar to‘plami 10 yil saqlanadi","83-modda"],
+["1-SENTABR","Tashkilotlar kelgusi yil uchun zaxiraga qo‘yiladigan ish o‘rinlari umumiy sonini 1-sentabrdan kech bo‘lmagan muddatda belgilaydi","39-modda"],
+["15-SENTABR","Zaxira ish o‘rinlari umumiy soni haqidagi ma’lumot mahalliy mehnat organiga 15-sentabrdan kech bo‘lmay taqdim etiladi","39-modda"],
+["1-OKTABR","Tashkilotlar ish o‘rinlariga ehtiyojning dastlabki parametrlarini 1-oktabrga qadar beradi; eng kam ish o‘rinlari takliflari Kengashga 1-oktabrdan kechiktirmay kiritiladi; kasbga o‘qitishga prognoz talab 1-oktabrga qadar shakllanadi","23, 39, 65-modda"],
+["1-NOYABR","Ish o‘rinlariga doir davlat buyurtmasi 1-noyabrdan kechiktirmay tasdiqlanadi; Kengash eng kam ish o‘rinlari haqida 1-noyabrdan kechiktirmay qaror qabul qiladi; hududiy organlar kasbga o‘qitish talabini 1-noyabrgacha beradi","23, 39, 65-modda"],
+["15-NOYABR","Mehnat organi Kengash qarorlari va javobgarlik haqidagi axborotni 15-noyabrdan kech bo‘lmay tashkilotlarga yetkazadi","39-modda"],
+["20-NOYABR","Vazirlik va Iqtisodiyot va moliya vazirligi ish o‘rinlariga doir davlat buyurtmasi 20-noyabrga qadar ko‘rib chiqilishini ta’minlaydi","23-modda"],
+["1-DEKABR","Aholi bandligiga ko‘maklashish davlat dasturi loyihasi 1-dekabrdan kechiktirmay Vazirlar Mahkamasiga kiritiladi; kasbga o‘qitish buyurtmasi parametrlari 1-dekabrga qadar shakllanadi","23, 65-modda"],
+["2 MARTA","Maqbul ishdan uzrsiz 2 marta bosh tortgan shaxs ishsiz deb e’tirof etilmaydi; nafaqa to‘lash ikkita taklif rad etilganda tugatiladi; ro‘yxatdan chiqarish uchun ikki martadan ko‘p rad etish talab qilinadi","30, 45, 53, 55-modda"],
+["2 YOSH","Bola 2 yoshga to‘lguniga qadar uni parvarish qilayotgan ishlamaydigan ayollar ishsiz deb e’tirof etilmaydi","45-modda"],
+["14 YOSH","14 yoshga to‘lmagan (yoki nogironligi bo‘lgan) bolali yolg‘iz ota-ona va ko‘p bolali ota-onalar ijtimoiy ehtiyojmand toifaga kiradi","38, 39-modda"],
+["16 YOSH","Ish qidiruvchi sifatida ro‘yxatga olinish — 16 yoshdan katta; ishsiz deb e’tirof etish — 16 yoshdan pensiya ta’minoti huquqini olish yoshigacha","28, 44-modda"],
+["PENSIYAOLDI","Pensiya yoshidan 2 yil oldingi yosh; ishdan bo‘shatilgan va ishsiz deb e’tirof etilganlarga pensiya tayinlash muddatidan 2 yil oldin pensiyaga chiqish huquqi beriladi","3, 49-modda"]];
+fill('s',S);
+pc('s',[["20 / 50 / 200 / 500","ommaviy ishdan bo‘shatish: 20+ xodimli tashkilot tugatilsa yoki 30 kunda 50+, 60 kunda 200+, 90 kunda 500+ xodim qisqarsa","18-modda"],["20+","xodimlari soni 20 nafardan ortiq tashkilotlar uchun eng kam ish o‘rinlari belgilanadi","39-modda"],["7% / 3%","eng kam ish o‘rinlari xodimlar o‘rtacha sonining 7 foizidan oshmaydi (nogironligi bo‘lganlar uchun 3 foizdan kam bo‘lmaydi)","39-modda"],["25%","zaxiraga qo‘yiladigan ish o‘rinlarining kamida 25 foizi yil boshlanishidan oldin tayyor bo‘ladi, qolgani 1-chorakda","40-modda"],["50%","ishsizlik nafaqasi avvalgi ish joyidagi o‘rtacha oylik ish haqining 50 foizi (MHQ dan kam va o‘rtacha ish haqidan ko‘p bo‘lmagan)","52-modda"],["75%","birinchi marta ish qidirayotganlarga nafaqa — MHQ ning kamida 75 foizi; ishdan mahrum bo‘lganlarga stipendiya — o‘rtacha oylik ish haqining 75 foizi","52, 73-modda"],["1× MHQ","uzoq (1 yildan ortiq) tanaffusdan keyin qaytganlarga nafaqa va stipendiya; qayta o‘qiyotgan bo‘shatilgan xodimga stipendiya — MHQ ning 1 baravari","49, 50, 52, 73-modda"],["2× / 4× MHQ","jamoat ishlarida haq MHQ dan kam va uning 2 baravaridan ko‘p bo‘lmaydi; qoplash miqdori vazir qarori bilan 4 baravargacha belgilanishi mumkin","61-modda"],["50% / 100%","jamoat ishlarida haq xarajatlarining 50 foizigacha (tadbirkorlar) yoki 100 foizi (budjet tashkilotlari, mahalla) Jamoat ishlari jamg‘armasidan qoplanadi","61-modda"],["50 BHM","ssuda: bitta ish o‘rni uchun BHM ning 50 baravaridan oshmaydi","24-modda"],["4 BHM","ish beruvchiga subsidiya: har bir xodim uchun 6 oy davomida har oyda BHM ning 4 baravarigacha","49-modda"],["1 BHM","o‘zini o‘zi band qilganlar ixtiyoriy ijtimoiy soliqni kamida BHM ning 1 baravari miqdorida to‘laydi","36-modda"],["1 / 2 / 30 BHM","chet ellik uchun mehnat tasdiqnomasi yig‘imi: yuqori malakali — 1, malakali va vatandoshlar — 2, boshqalar — 30 baravar; ariza ko‘rib chiqish yig‘imi — 1 BHM","111-modda"],["60 000 / 30 000 $","yuqori malakali mutaxassis yiliga kamida 60 000, malakali mutaxassis kamida 30 000 AQSH dollari ekvivalentida ish haqi olishi kerak","109-modda"],["8","ta malaka darajasi Milliy malaka doirasiga kiradi","88-modda"],["5 / 3 ball","malaka 5 balli tizimda baholanadi; 3 va undan yuqori ball olgan shaxsga malaka pasporti beriladi","84-modda"]]);
+const T=[
+["HAR OYDA","Qonunlar va topshiriqlar ijrosi to‘g‘risida Prezident Administratsiyasi va Vazirlar Mahkamasiga hisobot beriladi","10-band"],
+["HAR YILI","Idoralararo kollegial organlar samaradorligi tahlil qilinadi; yillik manzilli va tematik tahliliy o‘rganishlar dasturi tuziladi","10-band"],
+["YILIGA 2 MARTA","Davlat xizmatlari ko‘rsatilishi bo‘yicha batafsil hisobot Prezident Administratsiyasi va Vazirlar Mahkamasiga beriladi","10-band"],
+["YIL BOSHIDA","Vazir faoliyatning yillik harakatlar dasturini taqdim etadi","36-band"],
+["KEYINGI OYNING 5-SANASI","Byudjetdan tashqari mablag‘lar qoldig‘i (shuningdek, xizmat haqi tushumlari) har oy keyingi oyning 5-sanasiga qadar o‘tkaziladi","39, 39¹-band"]];
+fill('t',T);
+pc('t',[["4","Vazirning o‘rinbosarlari soni (shundan 1 nafari birinchi o‘rinbosar)","16-band"],["> 1/2","Hay’at yig‘ilishi kvorumi: tarkib yarmidan ko‘pi qatnashishi shart","29-band"],["oddiy ko‘pchilik","Hay’at qarori ovozlarning oddiy ko‘pchiligi bilan qabul qilinadi","29-band"],["30%","Apellyatsiya kengashida sud tizimiga mansub bo‘lmagan a’zolar ulushi 30% dan oshmasligi kerak","33-band"],["200%","Yuqori malaka uchun shaxsiy ustama lavozim maoshining 200% idan oshmaydi","40-band"],["5-uy","Joylashuvi: Toshkent, Sayilgoh ko‘chasi","7-band"]]);
+const U=[
+["HAR YILI","Markaz Prezident, Oliy Majlis palatalari va Vazirlar Mahkamasiga yillik hisobot beradi","1, 5, 10, 13-band"],
+["1 OY","Markaz va Adliya vazirligi qonun hujjatlariga o‘zgartirish taklif qiladi va idoraviy hujjatlarni muvofiqlashtiradi","14-band"],
+["2 OYLIK","Yillik mukofot — ish haqi fondining ikki oylik miqdorida saqlanadi","22, 23-band"],
+["1 OYLIK","Yillik moddiy yordam — bir oylik ish haqi miqdorida saqlanadi","22, 23-band"],
+["2–20+ YIL","Ish stajiga ustama: 2–5 yil 0,1; 5–10 yil 0,2; 10–15 yil 0,3; 15–20 yil 0,4; 20 yildan ko‘p 0,5","23¹-band"]];
+fill('u',U);
+pc('u',[["41","Boshqaruv xodimlarining eng ko‘p soni","7-band"],["2","Direktor o‘rinbosarlari (shundan 1 nafari birinchi o‘rinbosar)","8-band"],["50%","Maxsus rag‘batlantirish fondi — yillik ish haqi fondining 50% i","21¹-band"],["100%","Oylik ustamalar har bir xodim ish haqining 100% igacha","21¹-band"],["30% / 60%","Fan nomzodi uchun 30% gacha, fan doktori uchun 60% gacha ustama","23²-band"],["20%","Ish haqiga 20% ustama saqlanadi","22-band"],["×2","Tarif koeffitsiyentlari ikki baravar oshiriladi","8-band"],["19","Direktorning razryadi (birinchi o‘rinbosar 18, o‘rinbosar 17)","3-ilova"],["3 + 1","3 ta xizmat avtomobili va 1 ta navbatchi avtomobil","10-band"]]);
+const V=[
+["3 KUN","Qaror qabul qilingach ro‘yxatga olish haqidagi qaror 3 kundan oshmagan muddatda yuboriladi yoki beriladi","8-modda"],
+["3 KUN","Partiyaning oliy organi tarqalish haqida Adliya vazirligiga 3 kunlik muddatda xabar beradi","11-modda"],
+["7 KUN","Tashkiliy qo‘mita tuzilgach 7 kundan kechiktirmay Adliya vazirligiga xabar beradi","6-modda"],
+["1 OY","Ustav qabul qilingach hujjatlar 1 oy ichida topshiriladi","8-modda"],
+["1 OY","Ro‘yxatga olish arizasi 1 oy ichida ko‘rib chiqiladi","8-modda"],
+["1 OY","Rad etilsa, xabarnoma olingan kundan 1 oy ichida tuzatib qayta murojaat qilinadi","9-modda"],
+["3 OYGACHA","Tashkiliy qo‘mita tuzilgan kundan boshlab 3 oygacha faoliyat yuritadi","6-modda"],
+["6 OYGACHA","Partiya faoliyati 6 oygacha to‘xtatib turilishi mumkin","10-modda"],
+["1 YIL","3-moddaning 2-qismidagi harakatlar 1 yil ichida takror sodir etilsa, Oliy sud qarori bilan tugatiladi","11-modda"],
+["HAR CHORAKDA","Hukumat soati va parlament so‘roviga muxolifat kamida 1 ta masala kiritadi (yiliga 4 marta)","13¹-modda"],
+["HAR YILI","Partiya byudjetini e’lon qiladi va hisobot beradi","15-modda"]];
+fill('v',V);
+pc('v',[["20 000","Partiya tuzish uchun kamida 20 000 fuqaroning imzosi","6-modda"],["8","Kamida 8 ta hududiy subyektda (Qoraqalpog‘iston va Toshkent shahri ham)","6-modda"],["50","Tashabbuskorlar soni kamida 50 kishi","6-modda"],["3","Ariza rahbar organning kamida 3 a’zosi tomonidan imzolanadi","8-modda"],["1","Bir kishi bir vaqtda faqat 1 ta partiyaga a’zo bo‘ladi","4-modda"],["1 + 2","Muxolifat fraksiyasi: 1 qo‘mita raisi va 2 rais o‘rinbosari","13¹-modda"],["3","Partiya guruhi uchun kamida 3 nafar deputat","14-modda"],["> 1/2","Kengash qarori deputatlarning yarmidan ko‘pi qo‘llab-quvvatlasa qabul qilinadi","14¹-modda"]]);
+const W=[
+["1 SUTKA","Alohida hollarda diplomatik vakolatxona va konsullik rahbari viza berish haqida mustaqil qaror qabul qilsa, TIVni 1 sutka ichida xabardor qiladi","28-modda"],
+["3 ISH KUNI","TIV shaxsni Ro‘yxatga (nomaqbul deb topilganlar) kiritilgani haqida 3 ish kuni ichida xabardor qiladi","29¹-modda"],
+["10 KUN","Ro‘yxatga kiritilganlik haqida xabarnoma olgan kundan 10 kun ichida ixtiyoriy chiqib ketishi shart; chiqmasa — deportatsiya","35¹-modda"],
+["6 OY","Chet el fuqarosi milliy pasport muddati tugagach 6 oy ichida uni almashtirmasa yoki fuqarolikdan chiqqani haqida ma’lumotnoma bermasa, ID-karta bekor qilinadi","11-modda"],
+["2 YIL","ID-karta 1 yoshgacha yangi tug‘ilgan bolalarga 2 yilga beriladi","10-modda"],
+["3 YIL","Chet el fuqarosi vaqtincha chiqib ketib, 3 yildan keyin uzrli sababsiz doimiy yashash joyiga qaytmasa, ID-karta bekor qilinadi","11-modda"],
+["5 YIL","ID-karta 1–16 va 16–60 yoshdagilarga 5 yilga beriladi; Ro‘yxatda bo‘lish muddati 5 yil (asoslar bartaraf etilmasa, yana 5 yilga uzaytiriladi)","10, 29¹-modda"],
+["10 YIL","ID-karta 60 yoshdan oshganlarga 10 yilga beriladi; 9-moddaning 6-xatboshisidagi shaxslar va oila a’zolariga ham 10 yilga (pasport muddatidan oshmagan holda)","10-modda"],
+["PASPORT MUDDATI","Chet davlatlarning O‘zbekistonda doimiy ro‘yxatdagi fuqarolariga ID-karta milliy pasport muddatidan oshmaydigan muddatga beriladi","10-modda"]];
+fill('w',W);
+pc('w',[["16 yosh","ID-karta olish yoshi; ota-ona (vasiy) ixtiyori bilan — tug‘ilgandan 16 yoshgacha ham mumkin","9-modda"],["18 yosh","Shu yoshgacha turish qoidalarini buzganlik uchun ma’muriy javobgarlik yo‘q","34-modda"],["18 yosh","18 yoshga to‘lmaganlar (ota-onadan biri qonuniy yashasa) chiqarib yuborilmaydi va deportatsiya qilinmaydi","35, 35¹-modda"],["60 yosh","ID-karta muddati 5 yildan 10 yilga o‘tadigan chegara","10-modda"],["5 yil","Ro‘yxatda bo‘lish muddati","29¹-modda"],["41","Qonun 41 ta modda va 6 ta bobdan iborat; 29¹ va 35¹-moddalar keyin qo‘shilgan","1–41-modda"]]);
+const X=[
+["QO‘QQISDAN HUJUM","Qo‘shinlar yoki qurolli guruhlar qo‘qqisdan hujum qilsa, mahalliy harbiy boshqaruv idoralari urush e’lon qilinishini kutmay hujumni qaytarishi shart","13-modda"],
+["HARBIY DAVR","Urush e’lon qilingan yoki harbiy harakatlar amalda boshlangan daqiqadan boshlanadi; harbiy harakatlar amalda to‘xtatilgan kun va soatda tugaydi","13-modda"],
+["URUSH HOLATI","Harbiy hujum qilinganda e’lon qilinadi; tomonlar sulh tuzgandan keyingina bekor qilinadi","13-modda"],
+["HARBIY HOLAT","Harbiy xuruj xavfi bo‘lganda ayrim yerlarda yoki butun hududda joriy etiladi; e’lon qilinishi bilanoq Oliy bosh qo‘mondon vazifalari Prezidentga o‘tadi","14-modda"],
+["SAFARBARLIK","Urush holati e’lon qilinishi yoki harbiy holat joriy etilishi bilanoq umumiy yoki qisman e’lon qilinadi","15-modda"],
+["MUAYYAN MUDDATGA","Prezident Qurolli Kuchlarni muayyan muddatga tuzadi va ularning strategik vazifalari hamda safarbarlik rejasini tasdiqlaydi","5-modda"]];
+fill('x',X);
+pc('x',[["17","Qonundagi moddalar soni","1–17-modda"],["4","Harbiy doktrina qoidalari: urushni usul deb tan olmaslik; betaraflik va yadro qurolsizlik; hududiy da’vo qilmaslik; birinchi bo‘lib boshlamaslik","1-modda"],["4","Qurolli Kuchlar turlari: quruqlikdagi qo‘shinlar, harbiy-havo kuchlari, havo hujumidan mudofaa qo‘shinlari, maxsus qo‘shinlar","12-modda"],["8","Qurolli Kuchlar quriladigan asoslar (qonun ustunligi, umumiy harbiy majburiyat, partiyadan holilik va boshqalar)","12-modda"],["8","Mudofaani tashkil etish yo‘nalishlari (harbiy siyosat, chegara qo‘riqlash, safarbarlikka tayyorlash va boshqalar)","2-modda"]]);
+const Y=[
+["1 KUN","Vazirlik, idora va mahalliy hokimiyat hujjatlarining elektron matni rasmiy e’londan keyin 1 kun ichida o‘z veb-saytida e’lon qilinadi","38-modda"],
+["2 ISH KUNI","Adliya hududiy bo‘linmalari xalq deputatlari Kengashi qarorlari loyihasining huquqiy ekspertizasini 2 ish kunida o‘tkazadi","28-modda"],
+["3 ISH KUNI","Kelishish (viza): Prezident farmon va qarorlari, Vazirlar Mahkamasi qarorlari va mahalliy hokimiyat qarorlari loyihalariga","30-modda"],
+["5 ISH KUNI","Kelishish: vazirlik va idoralar hujjatlari loyihasiga; hokim qarorlari loyihasining huquqiy ekspertizasi ham 5 ish kuni","30, 28-modda"],
+["7 ISH KUNI","Kelishish: qonun hujjatlari loyihalariga","30-modda"],
+["10 KUN","Adliya vazirligi qonun, Prezident va Vazirlar Mahkamasi hujjatlari loyihasini ekspertizadan o‘tkazadi (5 kungacha uzaytirilishi mumkin); vazirlik va idoralar hujjatni qabul qilgach 10 kunda ro‘yxatga taqdim etadi; vazirlik va idora loyihalarining muhokamasi kamida 10 kun","28, 37, 24-modda"],
+["15 KUN","Loyihaning portaldagi jamoatchilik muhokamasi joylashtirilgan kundan kamida 15 kun","24-modda"],
+["20 KUN","Vazirlik va idoralar hujjatlarini ekspertizadan o‘tkazish va davlat ro‘yxatiga olish (10 kungacha uzaytirilishi mumkin)","28-modda"],
+["2 OY","Loyihani tayyorlash va kiritish muddati ikki oydan kam bo‘lishi mumkin emas (boshqa muddat belgilanmasa)","21-modda"],
+["3 OY","Tadbirkorlarga yangi majburiyat yoki javobgarlik yuklaydigan hujjat e’londan kamida 3 oy keyin kuchga kiradi","40-modda"],
+["YARIM YIL / YIL","Loyihalarni tayyorlash rejalari joriy (yarim yillik, yillik) va istiqbolli (1 yildan ortiq) bo‘ladi","19-modda"],
+["5 YIL","Qonun kuchga kirgach 5 yil o‘tgach uning tartibga solish ta’siri baholanishi mumkin","35-modda"],
+["E’LON KUNI","Hujjat rasmiy e’lon qilingan kundan kuchga kiradi (boshqa muddat ko‘rsatilmasa)","40-modda"],
+["MUDDATSIZ","Hujjat, boshqacha belgilanmasa, muddatsiz amal qiladi","43-modda"]];
+fill('y',Y);
+pc('y',[["8","Normativ-huquqiy hujjat turlari: Konstitutsiya, qonunlar, palatalar qarorlari, Prezident farmon va qarorlari, Administratsiya Rahbari farmoyishlari, Vazirlar Mahkamasi qarorlari, vazirlik va idora hujjatlari, mahalliy hokimiyat qarorlari","6-modda"],["7","Qonunning asosiy prinsiplari","5-modda"],["8","Loyihani tayyorlash bosqichlari","21-modda"],["2","Majburiy ekspertiza turlari: huquqiy va korrupsiyaga qarshi","25-modda"],["4","Hujjat amal qilishi tugaydigan hollar","45-modda"],["8","Qonundagi boblar soni","1–8-bob"]]);
+const Z=[
+["3 ISH KUNI","Ichki ishlar organi yoki konsullik iltimosnoma hujjatlari to‘g‘ri rasmiylashtirilganini 3 ish kunida tekshiradi va talabnomani idoralararo bazaga kiritadi","40, 41-modda"],
+["15 KUN","Fuqarolik haqidagi Prezident qarori kuchga kirgach, shaxs 15 kun ichida xabardor qilinadi","50-modda"],
+["1 OY","Talabnomani ko‘rib chiqish va xulosa tayyorlash 1 oy (yana 1 oygacha uzaytirilishi mumkin); mansub emaslik ma’lumotnomasi ham 1 oyda","41, 44-modda"],
+["183 KUN","Fuqaroligi bo‘lmagan shaxs bir yilda 183 kundan oshmay chiqsa, yashash uzluksiz hisoblanadi","19-modda"],
+["3 OY","Fuqaroligi bo‘lmagan shaxsni fuqaro deb tan olish arizasini ko‘rib chiqish muddati","45-modda"],
+["6 OY","Qonun rasmiy e’londan 6 oy o‘tgach kuchga kirgan","58-modda"],
+["1 YIL","Kafolat xatining muddati 1 yil (yana 1 yilga uzaytiriladi); materiallarni ko‘rib chiqishning umumiy muddati 1 yildan oshmaydi; takroriy murojaat tugatishdan 1 yil o‘tgach","20, 41, 42-modda"],
+["3 YIL","Fuqaro bilan nikohdagi yoki shu yerda tug‘ilgan fuqaroligi bo‘lmagan shaxs uchun 5 yil o‘rniga uzluksiz 3 yil yashash yetarli","19-modda"],
+["5 YIL","Umumiy tartibda qabul: yashash guvohnomasi olingandan uzluksiz 5 yil yashash; Fuqarolik masalalari komissiyasi 5 yil muddatga tuziladi","19, 46-modda"],
+["7 YIL","Xorijda yashovchi fuqaro 7 yil uzrsiz konsullik hisobiga turmasa, fuqarolikni yo‘qotadi","25, 27-modda"],
+["15 YIL","Kamida 15 yil doimiy yashagan va chet el fuqaroligida bo‘lmagan shaxs fuqaro deb tan olinadi","6-modda"],
+["HAR CHORAK","Ichki ishlar vazirligi xorijga ketganlar bo‘yicha konsullik muassasalariga so‘rovnoma beradi","27-modda"]];
+fill('z',Z);
+pc('z',[["21 yosh","Voyaga yetmaganida olingan chet el fuqaroligidan shu yoshgacha chiqmasa, fuqarolik yo‘qotiladi","25, 31-modda"],["14 yosh","Shu yoshgacha bolaning fuqaroligi ota-onasiniki bilan o‘zgarishi mumkin","32, 34-modda"],["14–18 yosh","Fuqaroligini o‘zgartirish uchun bolaning yozma roziligi shart","36-modda"],["16 yosh","Shu yoshgacha bola fuqaroligi tug‘ilganlik guvohnomasi bilan tasdiqlanadi","7-modda"],["18 yosh","Bola — 18 yoshga to‘lgunga qadar shaxs","3-modda"],["2/3","Komissiya majlisi a’zolarning kamida 2/3 qismi bo‘lsa vakolatli; oyda kamida 2 marta o‘tadi","49-modda"],["1 marta","Fuqarolikni bir martadan ortiq tiklab bo‘lmaydi","22-modda"],["58","Qonundagi moddalar soni (10 ta bob)","1–58-modda"]]);
+const ic={a:'🛒',b:'©️',c:'🏛️',d:'⚖️',e:'🧑‍⚖️',f:'🗳️',g:'🏛️',h:'📜',i:'🚩',j:'🧒',k:'🤝',l:'🌿',m:'🛡️',n:'🏢',o:'👔',p:'🔍',q:'✍️',r:'🕵️',s:'💼',t:'📋',u:'🧑‍🤝‍🧑',v:'🎯',w:'🌍',x:'🪖',y:'📑',z:'🪪'};
+document.querySelectorAll('main section').forEach(s=>{const h=s.querySelector('h1');if(h&&ic[s.id])h.insertAdjacentHTML('afterbegin','<span class="ico">'+ic[s.id]+'</span>')});
+const ZA=[
+["24 SOAT","Uchastka komissiyasi ovoz beruvchilar ro‘yxatidagi xato haqidagi arizani 24 soat ichida tekshiradi","28-modda"],
+["3 KUN","Palatalar qarori 3 kunda yuboriladi/e’lon qilinadi; komissiyaga javob va murojaatga yozma javob 3 kunda; byulletenlar referendumga kamida 3 kun qolganda olinadi; muddatidan oldin ovoz berish referendumga 3 kun qolganda tugaydi","14, 24, 25¹, 30, 35¹-modda"],
+["5 KUN","Markaziy saylov komissiyasi tashabbuskor guruhni 5 kunda ro‘yxatga oladi; komissiya qarori va yakunni haqiqiy emas deb topish ustidan 5 kunda shikoyat; ro‘yxatga o‘zgartirish referendumga 5 kun qolganda to‘xtatiladi","12, 25, 27, 38-modda"],
+["7 KUN","Chet el, kasalxona, qamoqxona kabi uchastkalarda ro‘yxat ovoz berishga 7 kun qolganda tanishuvga qo‘yiladi","27-modda"],
+["10 KUN","Ro‘yxat va ovoz berish joyi haqida referendumdan 10 kun oldin xabar; kuzatuvchi haqida kamida 10 kun oldin ma’lum qilinadi; yakunlar ko‘pi bilan 10 kunda e’lon qilinadi; qaror kuchga kirgach organ 10 kunda hujjatlar ro‘yxatini belgilaydi","8, 27, 32, 39, 41-modda"],
+["15 KUN","Chet eldagi fuqaro ro‘yxatga kiritilish uchun referendumdan 15 kun oldin murojaat qiladi","26¹-modda"],
+["2 HAFTA","Qonunchilik palatasi va Senat tashabbus materiallarini 2 hafta ichida ko‘rib chiqadi","14-modda"],
+["25 KUN","Uchastka komissiyasi qaror e’lon qilingach 25 kundan kechikmay tuziladi","21-modda"],
+["48 SOAT","Ovoz berish bayonnomasining nusxasi kamida 48 soat osib qo‘yiladi","36, 37-modda"],
+["1,5–3 OY","Referendum sanasi palatalar qarori e’lon qilingan kundan 1,5 oydan 3 oygacha bo‘lgan davrda belgilanadi","14-modda"],
+["3 OY","Harbiy vaqt yoki favqulodda holat tugagach 3 oy referendum o‘tkazilmaydi; tashabbuskor guruh guvohnomasi 3 oy haqiqiy","3, 12-modda"],
+["1 YIL","Natijalar e’londan keyin 1 yil xuddi shunday savol bo‘yicha referendum o‘tkazilmaydi; rad etilgan tashabbus 1 yildan keyin qayta kiritiladi","3, 14-modda"],
+["08:00–20:00","Ovoz berish referendum kuni soat 8.00 dan 20.00 gacha o‘tkaziladi","32-modda"]];
+fill('za',ZA);
+pc('za',[["18 yosh","Referendumda ishtirok etish yoshi (kuniga qadar yoki kunida 18 ga to‘lgan)","6-modda"],["5%","Tashabbus uchun ovoz berish huquqiga ega fuqarolarning kamida 5 foizi imzosi, hududlar bo‘yicha bir tekis","12-modda"],["100 kishi","Tashabbuskor guruhning eng kam soni","12-modda"],["21 yosh","Uchastka komissiyasi a’zosi bo‘lish yoshi","23-modda"],["5–19","Uchastka komissiyasi a’zolari soni","21-modda"],["2/3","Komissiya majlisi va ovoz berish binosini ochish uchun a’zolarning kamida 2/3 qismi","24, 33-modda"],["50%+","Ishtirok etganlarning yarmidan ko‘pi yoqlasa qaror qabul qilinadi; ro‘yxatdagilarning yarmidan kami ishtirok etsa referendum o‘tmagan","38-modda"],["0,5%","Uchastkaga beriladigan byulletenlar ro‘yxatdagi fuqarolarning yarim foizidan ko‘p bo‘lmaydi","30-modda"],["6","Referendum predmeti bo‘lmaydigan masalalar (hudud, budjet va soliq, amnistiya va boshqalar)","2-modda"],["43","Qonundagi asosiy moddalar soni","1–43-modda"]]);
+const ic2={za:'🗳️',zb:'✉️',zc:'🤲',zd:'🏘️'};
+for(const k in ic2){const s=document.getElementById(k);const h=s&&s.querySelector('h1');if(h)h.insertAdjacentHTML('afterbegin','<span class="ico">'+ic2[k]+'</span>')}
+const ZB=[
+["O‘SHA KUNI","Murojaat kelgan kunning o‘zida, ish vaqti tugagach esa keyingi ish kuni ro‘yxatdan o‘tkaziladi; ro‘yxatga olishni rad etib bo‘lmaydi","23-modda"],
+["3 KUN","Murojaatni chaqirib olish haqidagi ariza bo‘yicha murojaat 3 kun ichida qaytariladi","30-modda"],
+["5 KUN","Vakolatga kirmaydigan murojaat 5 kundan kechikmay tegishli organga yuboriladi; zarur ma’lumot bo‘lmasa, 5 kunda asoslantirilgan tushuntirish bilan qaytariladi","25-modda"],
+["10 KUN","So‘ralgan axborot 10 kunda taqdim etiladi; qo‘shimcha o‘rganishni talab qiladigan taklif haqida 10 kunda yozma xabar; javobni tushuntirish yoki tuzatish iltimosi 10 kunda ko‘riladi","24, 28, 31-modda"],
+["15 KUN","Ariza yoki shikoyat kelgan kundan 15 kun ichida ko‘rib chiqiladi","28-modda"],
+["1 OY","Qo‘shimcha tekshiruv kerak bo‘lsa, ariza va shikoyat 1 oygacha ko‘riladi (rahbar istisno tariqasida uzog‘i bilan 1 oyga uzaytiradi); taklif 1 oygacha ko‘riladi","28-modda"],
+["1 YIL","Yuqori turuvchi organga ariza yoki shikoyat huquq buzilganligi ma’lum bo‘lgandan uzog‘i bilan 1 yil ichida beriladi (uzrli sabab bo‘lsa muddat tiklanadi)","22-modda"],
+["3 YILDA 1","Murojaatlar bilan ishlovchi xodimlar malakasini 3 yilda kamida bir marta oshiradi","33-modda"],
+["HAR CHORAK","Davlat organlari murojaatlarni har chorakda umumlashtiradi va tahlil qiladi","35-modda"]];
+fill('zb',ZB);
+pc('zb',[["3","Murojaat shakllari: og‘zaki, yozma, elektron","5-modda"],["3","Murojaat turlari: ariza, taklif, shikoyat","5-modda"],["6","Murojaatlarni ko‘rib chiqishning asosiy prinsiplari","4-modda"],["3","Xalq qabulxonalari tizimi darajalari (markaz; Qoraqalpog‘iston, viloyat va Toshkent; tuman va shahar)","10-modda"],["3","Murojaat ko‘rilmaydigan hollar: anonim, vakolati tasdiqlanmagan va talabga mos bo‘lmagan","29-modda"],["5","Ko‘rib chiqishni tugatish asoslari","30-modda"],["8","Murojaat qiluvchining huquqlari (axborot olish, advokat yordami, chaqirib olish va boshqalar)","32-modda"],["38","Qonundagi moddalar soni (6 ta bob)","1–38-modda"]]);
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));
+  ['a','b','c','d','e','f','g','h','i','j','k','l','m','n','o','p','q','r','s','t','u','v','w','x','y','z','za','zb','zc','zd'].forEach(i=>{const e=document.getElementById(i);if(e)e.hidden=(i!==b.dataset.t)});
+});
+
+const secs=[...document.querySelectorAll('main section')],q=document.getElementById('q');
+q.oninput=()=>{const v=q.value.trim().toLowerCase();
+ document.querySelectorAll('.row,.pct div').forEach(e=>e.hidden=!!v&&!e.textContent.toLowerCase().includes(v));
+ if(!v){const t=document.querySelector('.tabs [aria-selected=true]').dataset.t;secs.forEach(x=>x.hidden=x.id!==t);document.getElementById('none').hidden=true;return}
+ let n=0;secs.forEach(x=>{const h=!x.querySelector('.row:not([hidden]),.pct div:not([hidden])');x.hidden=h;if(!h)n++});
+ document.getElementById('none').hidden=n>0};
+document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{q.value='';q.oninput();b.scrollIntoView({inline:'center',block:'nearest'})}));
+</script>
+</body>
+</html>
